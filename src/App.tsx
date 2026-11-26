@@ -20,11 +20,11 @@ const ROUTE_TITLES: Record<string, string> = {
   '/tds-rates-2026-27': 'TDS Rates Chart FY 2026-27 (AY 2027-28) | calctax.in',
   '/tds-vs-tcs': 'TDS vs TCS Difference Explained | calctax.in',
   '/guides': 'EPF Withdrawal Online: Complete Rules, Procedure & Tax Guide (2026)',
-  '/about-us': 'About Us – calctax.in',
-  '/contact-us': 'Contact – calctax.in',
-  '/disclaimer': 'Disclaimer – calctax.in',
-  '/privacy-policy': 'Privacy Policy – calctax.in',
-  '/terms-and-conditions': 'Terms & Conditions – calctax.in',
+  '/about-us': 'About Us – Tax Calculator (calctax.in) | Indian TDS, HRA & EPF Tools',
+  '/contact-us': 'Contact Us – Tax Calculator (calctax.in) | Support & Business Inquiries',
+  '/disclaimer': 'Disclaimer – Tax Calculator (calctax.in) | Financial & Ad Disclosure',
+  '/privacy-policy': 'Privacy Policy – Tax Calculator (calctax.in) | Cookies & AdSense Policy',
+  '/terms-and-conditions': 'Terms & Conditions – Tax Calculator (calctax.in)',
 };
 
 const DEFAULT_META_DESCRIPTION =
@@ -32,6 +32,19 @@ const DEFAULT_META_DESCRIPTION =
 
 const EPF_GUIDE_META_DESCRIPTION =
   'Learn the complete EPF withdrawal procedure online. Check updated EPF withdrawal rules, claim status steps, forms, and taxability in simple terms.';
+
+const ROUTE_DESCRIPTIONS: Record<string, string> = {
+  '/about-us':
+    'Learn about Tax Calculator (calctax.in), founded by Sumit Roy to deliver free, verified FY 2026-27 Indian TDS, HRA Exemption, and EPF calculators.',
+  '/contact-us':
+    'Contact Tax Calculator (calctax.in) for TDS, HRA, or EPF calculator feedback, guide corrections, advertising partnerships, or privacy inquiries.',
+  '/disclaimer':
+    'Read the financial disclaimer, FY 2026-27 verification notice, and Google AdSense / monetization disclosure for Tax Calculator (calctax.in).',
+  '/privacy-policy':
+    'Privacy Policy for calctax.in detailing client-side calculator privacy, Google AdSense cookies, personalized ad opt-outs, and user data rights.',
+  '/terms-and-conditions':
+    'Terms and Conditions governing the use of Tax Calculator (calctax.in), calculation tools, educational guides, and third-party advertisements.',
+};
 
 const EPF_GUIDE_KEYWORDS =
   'EPF Withdrawal, EPF withdrawal online, EPF withdrawal rules, EPF withdrawal procedure, EPF withdrawal claim status, EPF withdrawal taxability, EPF withdrawal limit';
@@ -73,7 +86,9 @@ export default function App() {
   useEffect(() => {
     const title = ROUTE_TITLES[currentPath] || ROUTE_TITLES['/'];
     const isEpfGuide = currentPath === '/guides' || currentPath === '/pf-withdrawal-guide';
-    const description = isEpfGuide ? EPF_GUIDE_META_DESCRIPTION : DEFAULT_META_DESCRIPTION;
+    const description = isEpfGuide
+      ? EPF_GUIDE_META_DESCRIPTION
+      : ROUTE_DESCRIPTIONS[currentPath] || DEFAULT_META_DESCRIPTION;
 
     document.title = title;
 
