@@ -3,31 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7C3AED" />
+
+    <!-- Favicons & Google Search Brand Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>calctax.in – TDS Calculator India, HRA Exemption &amp; EPF Calculator (FY 2026-27)</title>
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Default Demo SEO Metadata (Dynamically updated per route via src/data/pageSeo.ts) -->
+    <title>calctax.in – Indian Tax, TDS, HRA &amp; EPF Calculator (FY 2026-27) [Demo SEO]</title>
     <meta
       name="description"
-      content="Calculate Indian TDS on Salary (192), FD Interest (194A), Rent (194I/194IB), HRA Exemption (10(13A)), and EPF Interest (8.25%) for FY 2026-27 on calctax.in."
+      content="Demo SEO: Calculate Indian TDS on Salary (192), FD Interest (194A), Rent (194I/194IB), HRA Exemption (10(13A)), and EPF Interest (8.25%) for FY 2026-27 on calctax.in."
+    />
+    <meta
+      name="keywords"
+      content="calctax.in, tax calculator india, tds calculator fy 2026-27, tax reduction calculator, hra exemption calculator, epf calculator"
     />
     <meta name="author" content="Sumit Roy" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://calctax.in/" />
 
     <!-- OpenGraph Social Metadata -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="calctax.in" />
-    <meta property="og:title" content="calctax.in – TDS Calculator India, HRA Exemption &amp; EPF Calculator (FY 2026-27)" />
+    <meta property="og:url" content="https://calctax.in/" />
+    <meta property="og:title" content="calctax.in – Indian Tax, TDS, HRA &amp; EPF Calculator (FY 2026-27)" />
     <meta
       property="og:description"
       content="Instant, verified Indian TDS Calculator, HRA Exemption Calculator, and EPF Calculator for FY 2026-27 (AY 2027-28)."
     />
+    <meta property="og:image" content="https://calctax.in/logo-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="calctax.in – TDS Calculator India, HRA Exemption &amp; EPF Calculator (FY 2026-27)" />
+    <meta name="twitter:title" content="calctax.in – Indian Tax, TDS, HRA &amp; EPF Calculator (FY 2026-27)" />
     <meta
       name="twitter:description"
       content="Instant, verified Indian TDS Calculator, HRA Exemption Calculator, and EPF Calculator for FY 2026-27 (AY 2027-28)."
     />
+    <meta name="twitter:image" content="https://calctax.in/logo-512.png" />
 
     <!-- Typography: Plus Jakarta Sans (Display), Public Sans (Body), JetBrains Mono (Tabular Figures) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,34 +57,66 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org WebApplication Markup -->
+    <!-- Schema.org Organization + WebSite Markup (Displays Brand Logo in Google Search) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "calctax.in",
-        "url": "https://calctax.in",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "All",
-        "browserRequirements": "Requires JavaScript",
-        "inLanguage": "en-IN",
-        "description": "Free Indian Income Tax and TDS calculation tools for FY 2026-27 (AY 2027-28), featuring TDS Calculator (192, 194A, 194I/194IB), HRA Exemption Calculator (Section 10(13A)), and EPF Calculator (8.25%).",
-        "author": {
-          "@type": "Person",
-          "name": "Sumit Roy",
-          "email": "sumitroy2110@gmail.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Bamangachi, Murali, North 24 Parganas",
-            "addressRegion": "West Bengal",
-            "addressCountry": "IN"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://calctax.in/#organization",
+            "name": "calctax.in",
+            "url": "https://calctax.in",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://calctax.in/logo-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "founder": {
+              "@type": "Person",
+              "name": "Sumit Roy",
+              "email": "sumitroy2110@gmail.com"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://calctax.in/#website",
+            "name": "calctax.in",
+            "url": "https://calctax.in",
+            "inLanguage": "en-IN",
+            "publisher": {
+              "@id": "https://calctax.in/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "calctax.in",
+            "url": "https://calctax.in",
+            "image": "https://calctax.in/logo-512.png",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": "en-IN",
+            "description": "Free Indian Income Tax and TDS calculation tools for FY 2026-27 (AY 2027-28), featuring TDS Calculator (192, 194A, 194I/194IB), HRA Exemption Calculator (Section 10(13A)), and EPF Calculator (8.25%).",
+            "author": {
+              "@type": "Person",
+              "name": "Sumit Roy",
+              "email": "sumitroy2110@gmail.com",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Bamangachi, Murali, North 24 Parganas",
+                "addressRegion": "West Bengal",
+                "addressCountry": "IN"
+              }
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "INR"
+            }
           }
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "INR"
-        }
+        ]
       }
     </script>
 
@@ -118,7 +170,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#ECF8F2] text-slate-900 antialiased selection:bg-teal-100 selection:text-teal-900">
+  <body class="bg-[#F5F3FF] text-slate-900 antialiased selection:bg-violet-200 selection:text-violet-950">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
