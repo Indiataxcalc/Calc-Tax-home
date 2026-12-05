@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, BookOpen, ChevronDown, Info } from 'lucide-react';
+import { ArrowLeft, BookOpen, Calendar, ChevronDown, Info } from 'lucide-react';
 import { CLUSTER_ARTICLES, FY2627_TDS_TABLE } from '../data/seoContent';
 import { CalculatorWorkspace } from './CalculatorWorkspace';
 import { CalculatorTab, TdsSubTab } from './Header';
@@ -54,7 +54,7 @@ const TDS_NEW_REGIME_FAQS = [
   {
     question: '6. Can I choose the old regime instead?',
     answer:
-      'Yes. You can choose the regime that suits you, and your employer will deduct TDS on that basis. Compare both regimes with your deductions before deciding. The old regime has a ₹50,000 standard deduction and allows exemptions like 80C, but its rates are higher for most incomes.',
+      'Yes. You can choose the regime that suits you, and your employer will deduct TDS on that basis. Compare both regimes with your deductions before deciding. The old regime has a ₹50,000 standard deduction and allows exemptions like 80C and HRA (check with our HRA Exemption Calculator), but its rates are higher for most incomes.',
   },
   {
     question: "7. Is this calculator's result final?",
@@ -63,7 +63,17 @@ const TDS_NEW_REGIME_FAQS = [
   },
 ];
 
-const TdsNewRegimeBlogArticle: React.FC = () => {
+interface BlogArticleNavProps {
+  onNavigate: (path: string, tool?: CalculatorTab, tdsSubTab?: TdsSubTab) => void;
+}
+
+const TdsNewRegimeBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
+  const nav = (e: React.MouseEvent, path: string, tool?: CalculatorTab, sub?: TdsSubTab) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate(path, tool, sub);
+  };
+  const linkCls = 'text-violet-700 font-medium hover:underline underline-offset-2';
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
@@ -173,7 +183,7 @@ const TdsNewRegimeBlogArticle: React.FC = () => {
                 <span className="font-mono font-semibold text-violet-800 tabular-nums">₹7,475</span>
               </li>
             </ol>
-            <p>Use our TDS calculator to run this with your own salary and see the monthly figure instantly.</p>
+            <p>Use our <a href="/tds-on-salary-calculator" onClick={(e) => nav(e, '/tds-on-salary-calculator', 'tds', 'salary')} className={linkCls}>Salary TDS calculator</a> to run this with your own salary, or compare <a href="/tds-rates-2026-27" onClick={(e) => nav(e, '/tds-rates-2026-27')} className={linkCls}>all FY 2026-27 TDS rates</a>.</p>
           </section>
 
           <section className="space-y-3">
@@ -215,6 +225,254 @@ const TdsNewRegimeBlogArticle: React.FC = () => {
               This content is general information, not tax advice. Rates and rules are based on Budget 2026 and the
               Income-tax Act, 2025, and should be checked against official sources before filing.
             </p>
+          </div>
+          <div className="pt-2 border-t border-violet-100">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+              Related Calculators &amp; Tax Guides
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <a href="/tds-calculator" onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Calculator New Tax Regime 2027</a>
+              <a href="/tds-on-fd-calculator" onClick={(e) => nav(e, '/tds-on-fd-calculator', 'tds', 'fd')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS on FD Interest 2027</a>
+              <a href="/tds-on-rent-calculator" onClick={(e) => nav(e, '/tds-on-rent-calculator', 'tds', 'rent')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS on Rent Calculator</a>
+              <a href="/hra-exemption-calculator" onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">HRA Exemption Calculator</a>
+              <a href="/epf-interest-calculator" onClick={(e) => nav(e, '/epf-interest-calculator', 'epf')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">EPF Interest Calculator</a>
+              <a href="/form-15g-pf-withdrawal" onClick={(e) => nav(e, '/form-15g-pf-withdrawal')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">Form 15G &amp; 15H Guide</a>
+              <a href="/tds-rates-2026-27" onClick={(e) => nav(e, '/tds-rates-2026-27')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Rates Chart FY 2026-27</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+};
+
+
+const FD_LIMIT_ROWS = [
+  { category: 'General individuals', limit: '₹50,000' },
+  { category: 'Senior citizens (60 years and above)', limit: '₹1,00,000' },
+];
+
+const FD_TDS_FAQS = [
+  {
+    question: '1. What is TDS on FD interest?',
+    answer:
+      'It is tax the bank deducts from your FD interest before paying it to you. The amount is adjusted against your final tax when you file your return.',
+  },
+  {
+    question: '2. What is the TDS on FD interest limit for FY 2026-27?',
+    answer:
+      'The limit is ₹50,000 per year for general individuals and ₹1,00,000 per year for senior citizens. Below this, the bank does not deduct TDS.',
+  },
+  {
+    question: '3. How much TDS does the bank deduct on FD interest?',
+    answer: 'It deducts 10% if you have a PAN linked, and 20% if you do not.',
+  },
+  {
+    question: '4. How can I avoid TDS on FD interest?',
+    answer:
+      'Submit Form 15G (under 60) or Form 15H (60 and above) to your bank with your PAN. This works only if your total income is below the taxable limit.',
+  },
+  {
+    question: '5. Does the bank deduct TDS on FD interest every year?',
+    answer:
+      'Only if your interest crosses the limit in that financial year. Renew your Form 15G or 15H every year to avoid deduction.',
+  },
+  {
+    question: '6. Can I get back TDS deducted on my FD interest?',
+    answer:
+      'Yes. If your total tax is lower than the TDS deducted, file your ITR and claim a refund. Make sure the interest is shown in your return.',
+  },
+  {
+    question: '7. Does TDS apply to interest from post office FDs too?',
+    answer:
+      'Yes, the same limits and rates apply to post office time deposits. Check the rules for your specific scheme.',
+  },
+];
+
+const TdsOnFdBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
+  const nav = (e: React.MouseEvent, path: string, tool?: CalculatorTab, sub?: TdsSubTab) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate(path, tool, sub);
+  };
+  const linkCls = 'text-violet-700 font-medium hover:underline underline-offset-2';
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  return (
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-8">
+      <div className="bg-white border border-violet-200/80 rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(109,40,217,0.05)]">
+        <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-violet-100 bg-gradient-to-r from-violet-50/80 via-white to-violet-50/40">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 mb-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>FD Interest TDS Guide</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-violet-700 font-semibold">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Last updated: December 2026</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>FY 2026-27 (AY 2027-28)</span>
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
+            TDS on FD Interest 2027: Limit, Rate &amp; How to Avoid It
+          </h2>
+        </div>
+
+        <div className="px-6 sm:px-8 py-6 space-y-6 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+          <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
+            Got an FD interest certificate and wondered why your bank cut some tax before paying you? That deduction is
+            TDS on FD interest. Here&apos;s what it means for FY 2026-27 (AY 2027-28), in simple words.
+          </p>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">What Is TDS on FD Interest?</h3>
+            <p>
+              TDS stands for Tax Deducted at Source. When your bank or post office pays interest on your fixed deposit
+              above a set limit, it deducts tax upfront and deposits it with the government in your name. You get credit
+              for it when you file your Income Tax Return (ITR).
+            </p>
+            <p>
+              For FY 2026-27, the rule for FD interest sits under <strong>Section 393</strong> of the Income-tax Act,
+              2025. It was earlier Section 194A of the 1961 Act.
+            </p>
+          </section>
+
+          <section className="space-y-3.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              TDS on FD Interest Limit for FY 2026-27
+            </h3>
+            <p>Banks deduct TDS only if the total interest paid to you in a financial year crosses these limits:</p>
+            <div className="border border-violet-200 rounded-xl overflow-hidden">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-violet-50 border-b border-violet-200 text-violet-950">
+                  <tr>
+                    <th className="py-2.5 px-4 font-semibold">Category</th>
+                    <th className="py-2.5 px-4 font-semibold text-right">Limit (per bank, per year)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-violet-100">
+                  {FD_LIMIT_ROWS.map((row) => (
+                    <tr key={row.category} className="hover:bg-violet-50/40">
+                      <td className="py-2.5 px-4 text-slate-800 font-medium">{row.category}</td>
+                      <td className="py-2.5 px-4 text-right font-mono font-semibold text-violet-800 tabular-nums">
+                        {row.limit}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Interest below the limit is not cut. Check the limit across all FDs held with the same bank or post
+              office, because the bank adds up the interest from all of them.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">TDS on FD Interest Rate</h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+              <li>
+                <strong>With PAN:</strong> 10% of the interest
+              </li>
+              <li>
+                <strong>Without PAN:</strong> 20%
+              </li>
+            </ul>
+            <p>
+              So always link your PAN with your bank. Without it, the higher 20% rate applies, and your bank may ask
+              for extra documents.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">When Does the Bank Deduct TDS?</h3>
+            <p>
+              Banks usually calculate TDS on interest credited or paid during the year, often at the end of the
+              financial year on 31 March. For cumulative FDs, where interest is added at maturity, the bank may deduct
+              TDS on the accrued amount at year end.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">How to Avoid TDS on FD Interest</h3>
+            <p>If your total income is below the taxable limit, you can submit a declaration to stop the deduction:</p>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+              <li>
+                <strong>Form 15G:</strong> For individuals below 60 years
+              </li>
+              <li>
+                <strong>Form 15H:</strong> For senior citizens aged 60 and above
+              </li>
+            </ul>
+            <p>
+              Submit it to your bank before the interest is credited, usually at the start of the financial year (see our <a href="/form-15g-pf-withdrawal" onClick={(e) => nav(e, '/form-15g-pf-withdrawal')} className={linkCls}>Form 15G &amp; 15H guide</a> for eligibility rules).
+              Declarations must be renewed each year. Please confirm the current form details with your bank, since
+              forms are being updated under the new Act.
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">Why You Still Pay Tax on FD Interest</h3>
+            <p>
+              TDS is only an advance. FD interest is added to your income and taxed at your slab rate. If your total tax
+              is lower than the TDS deducted, you can claim a refund when you file your ITR. Check your interest in Form 26AS and AIS before filing, and review other deduction limits in our <a href="/tds-rates-2026-27" onClick={(e) => nav(e, '/tds-rates-2026-27')} className={linkCls}>FY 2026-27 TDS Rates Chart</a>.
+            </p>
+          </section>
+
+          <div className="bg-violet-50/70 border border-violet-200 rounded-xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <Info className="w-4 h-4 text-violet-700 shrink-0 mt-0.5" />
+            <p>
+              This article is general information, not tax advice. Please confirm your situation with a qualified tax
+              professional or your bank.
+            </p>
+          </div>
+
+          <section className="space-y-3 pt-1">
+            <h3 className="font-display text-xl font-bold text-slate-900">Frequently Asked Questions</h3>
+            <div className="border border-violet-200/80 rounded-xl divide-y divide-violet-100">
+              {FD_TDS_FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-4 hover:bg-violet-50/50 transition-colors"
+                    >
+                      <span className="font-display text-sm sm:text-base font-semibold text-slate-900">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-violet-700' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 sm:px-5 pb-4 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+          <div className="pt-2 border-t border-violet-100">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+              Related Calculators &amp; Tax Guides
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <a href="/tds-calculator" onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Calculator New Tax Regime 2027</a>
+              <a href="/tds-on-fd-calculator" onClick={(e) => nav(e, '/tds-on-fd-calculator', 'tds', 'fd')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS on FD Interest 2027</a>
+              <a href="/tds-on-rent-calculator" onClick={(e) => nav(e, '/tds-on-rent-calculator', 'tds', 'rent')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS on Rent Calculator</a>
+              <a href="/hra-exemption-calculator" onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">HRA Exemption Calculator</a>
+              <a href="/epf-interest-calculator" onClick={(e) => nav(e, '/epf-interest-calculator', 'epf')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">EPF Interest Calculator</a>
+              <a href="/form-15g-pf-withdrawal" onClick={(e) => nav(e, '/form-15g-pf-withdrawal')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">Form 15G &amp; 15H Guide</a>
+              <a href="/tds-rates-2026-27" onClick={(e) => nav(e, '/tds-rates-2026-27')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Rates Chart FY 2026-27</a>
+            </div>
           </div>
         </div>
       </div>
@@ -263,7 +521,9 @@ export const SubPages: React.FC<SubPagesProps> = ({
         )}
 
         {matchedCluster.slug === '/tds-calculator' ? (
-          <TdsNewRegimeBlogArticle />
+          <TdsNewRegimeBlogArticle onNavigate={onNavigate} />
+        ) : matchedCluster.slug === '/tds-on-fd-calculator' ? (
+          <TdsOnFdBlogArticle onNavigate={onNavigate} />
         ) : matchedCluster.slug === '/pf-withdrawal-guide' ? (
           <EpfWithdrawalGuideArticle onNavigate={onNavigate} showBackButton={false} />
         ) : (
