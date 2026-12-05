@@ -50,6 +50,7 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     keywords:
       'tds calculator new tax regime india 2027, fy 2026-27 salary tds, section 392 tds, new tax regime slabs 2026-27, form 130',
     ogType: 'website',
+    ogImage: `${SITE_URL}/assets/tds-new-regime-2027.webp`,
     schemaType: 'WebApplication',
   },
   '/tds-on-salary-calculator': {
