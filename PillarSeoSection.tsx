@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { FY2627_TDS_TABLE, HINGLISH_FAQS } from '../data/seoContent';
+import { ChevronDown, BookOpen, Calendar, Info } from 'lucide-react';
+import { FY2627_TDS_TABLE, ENGLISH_FAQS } from '../data/seoContent';
 
 const NEW_REGIME_SLABS = [
   { slab: 'Up to ₹4,00,000', rate: 'Nil' },
@@ -17,140 +17,170 @@ export const PillarSeoSection: React.FC = () => {
 
   return (
     <article className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
-      {/* Main Home Page Guide Content */}
-      <section className="bg-white border border-violet-200/80 rounded-xl p-6 sm:p-8 lg:p-10 shadow-[0_2px_10px_rgba(109,40,217,0.04)]">
-        <div className="max-w-3xl space-y-5 text-slate-700 leading-relaxed text-[15px] sm:text-base">
-          <div className="text-xs font-medium text-slate-500">
-            <span className="text-violet-700 font-semibold">Last updated: December 2026</span>
-            <span aria-hidden="true"> · </span>
+      {/* Editorial Blog-Style Guide Article */}
+      <section className="bg-white border border-violet-200/80 rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(109,40,217,0.05)]">
+        {/* Blog Header Banner */}
+        <div className="px-6 sm:px-8 lg:px-10 pt-6 sm:pt-8 pb-5 border-b border-violet-100 bg-gradient-to-r from-violet-50/80 via-white to-violet-50/40">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-600 mb-3">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Tax Guide</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-violet-700 font-semibold">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Last updated: December 2026</span>
+            </span>
+            <span aria-hidden="true">·</span>
             <span>FY 2026-27 (AY 2027-28)</span>
           </div>
 
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
             Salary TDS Calculator India 2027: Monthly TDS for FY 2026-27
           </h2>
+        </div>
 
-          <p>
-            Your payslip shows a tax deduction every month, but it isn&apos;t always clear how your employer arrived at
-            that number. A <strong>Salary TDS calculator India 2027</strong> gives you a quick estimate. Here&apos;s
-            how the numbers work for FY 2026-27, the year you&apos;ll file in 2027.
-          </p>
-
-          <h3 className="font-display text-xl font-bold text-slate-900 pt-2">
-            What changed from April 2026
-          </h3>
-
-          <p>
-            The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026. Salary TDS now falls under{' '}
-            <strong>Section 392</strong>, which replaces Section 192. The good news is that Budget 2026 kept income
-            tax slabs unchanged, so your rates are the same as last year.
-          </p>
-
-          <h3 className="font-display text-xl font-bold text-slate-900 pt-2">
-            New regime slabs for FY 2026-27
-          </h3>
-
-          <div className="border border-violet-200 rounded-xl overflow-hidden">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead className="bg-violet-50 border-b border-violet-200 text-violet-950">
-                <tr>
-                  <th className="py-2.5 px-4 font-semibold">Taxable income</th>
-                  <th className="py-2.5 px-4 font-semibold text-right">Rate</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-violet-100">
-                {NEW_REGIME_SLABS.map((row) => (
-                  <tr key={row.slab} className="hover:bg-violet-50/40">
-                    <td className="py-2.5 px-4 text-slate-800 font-medium tabular-nums">{row.slab}</td>
-                    <td className="py-2.5 px-4 text-right font-mono font-semibold text-violet-800 tabular-nums">
-                      {row.rate}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <p>
-            The new regime is the default. It gives a ₹75,000 standard deduction and a Section 87A rebate of up to
-            ₹60,000, so income up to ₹12 lakh is effectively tax-free. The old regime allows a ₹50,000 standard
-            deduction and exemptions such as 80C, but its rates are higher for most incomes. Compare both before you
-            choose.
-          </p>
-
-          <h3 className="font-display text-xl font-bold text-slate-900 pt-2">
-            How monthly TDS is calculated
-          </h3>
-
-          <p>Your employer estimates your full-year tax and spreads it across the remaining months:</p>
-
-          <div className="bg-violet-50/75 border border-violet-200 rounded-lg p-4 sm:p-5 font-mono text-xs sm:text-sm text-slate-800 space-y-2">
-            <p className="text-slate-700">
-              Net taxable income = gross salary − standard deduction − eligible exemptions
+        {/* Blog Body */}
+        <div className="px-6 sm:px-8 lg:px-10 py-6 sm:py-8">
+          <div className="max-w-3xl space-y-6 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+            <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
+              Your payslip shows a tax deduction every month, but it isn&apos;t always clear how your employer arrived
+              at that number. A <strong>Salary TDS calculator India 2027</strong> gives you a quick estimate.
+              Here&apos;s how the numbers work for FY 2026-27, the year you&apos;ll file in 2027.
             </p>
-            <p className="text-slate-700">Annual tax = slab tax, minus rebate if eligible</p>
-            <p className="text-slate-700">Total payable = annual tax + 4% health and education cess</p>
-            <p className="font-semibold text-violet-800 pt-0.5">
-              Monthly TDS = total payable ÷ months remaining
-            </p>
+
+            <section className="space-y-2.5 pt-1">
+              <h3 className="font-display text-xl font-bold text-slate-900">
+                What changed from April 2026
+              </h3>
+              <p>
+                The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026. Salary TDS now falls under{' '}
+                <strong>Section 392</strong>, which replaces Section 192. The good news is that Budget 2026 kept
+                income tax slabs unchanged, so your rates are the same as last year.
+              </p>
+            </section>
+
+            <section className="space-y-3.5 pt-1">
+              <h3 className="font-display text-xl font-bold text-slate-900">
+                New regime slabs for FY 2026-27
+              </h3>
+
+              <div className="border border-violet-200 rounded-xl overflow-hidden">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead className="bg-violet-50 border-b border-violet-200 text-violet-950">
+                    <tr>
+                      <th className="py-2.5 px-4 font-semibold">Taxable income</th>
+                      <th className="py-2.5 px-4 font-semibold text-right">Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-violet-100">
+                    {NEW_REGIME_SLABS.map((row) => (
+                      <tr key={row.slab} className="hover:bg-violet-50/40">
+                        <td className="py-2.5 px-4 text-slate-800 font-medium tabular-nums">{row.slab}</td>
+                        <td className="py-2.5 px-4 text-right font-mono font-semibold text-violet-800 tabular-nums">
+                          {row.rate}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                The new regime is the default. It gives a ₹75,000 standard deduction and a Section 87A rebate of up to
+                ₹60,000, so income up to ₹12 lakh is effectively tax-free. The old regime allows a ₹50,000 standard
+                deduction and exemptions such as 80C, but its rates are higher for most incomes. Compare both before
+                you choose.
+              </p>
+            </section>
+
+            <section className="space-y-3 pt-1">
+              <h3 className="font-display text-xl font-bold text-slate-900">
+                How monthly TDS is calculated
+              </h3>
+              <p>Your employer estimates your full-year tax and spreads it across the remaining months:</p>
+
+              <ul className="bg-violet-50/75 border border-violet-200 rounded-xl p-4 sm:p-5 space-y-2 font-mono text-xs sm:text-sm text-slate-800">
+                <li>Net taxable income = gross salary − standard deduction − eligible exemptions</li>
+                <li>Annual tax = slab tax, minus rebate if eligible</li>
+                <li>Total payable = annual tax + 4% health and education cess</li>
+                <li className="font-semibold text-violet-800 pt-0.5">
+                  Monthly TDS = total payable ÷ months remaining
+                </li>
+              </ul>
+            </section>
+
+            <section className="space-y-3 pt-1">
+              <h3 className="font-display text-xl font-bold text-slate-900">
+                Worked example (new regime)
+              </h3>
+              <p>Say your gross annual salary is ₹14,50,000.</p>
+
+              <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-[15px] bg-slate-50/80 border border-slate-200/80 rounded-xl py-4 pr-4">
+                <li>
+                  <strong>Net taxable income:</strong> ₹14,50,000 − ₹75,000 ={' '}
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums">₹13,75,000</span>
+                </li>
+                <li>
+                  <strong>Slab tax:</strong> ₹20,000 (5% band) + ₹40,000 (10% band) + ₹26,250 (15% on ₹1,75,000) ={' '}
+                  <span className="font-mono font-semibold text-slate-900 tabular-nums">₹86,250</span>
+                </li>
+                <li>
+                  <strong>Add 4% cess</strong> of <span className="font-mono tabular-nums">₹3,450</span>, for a total
+                  of <span className="font-mono font-semibold text-slate-900 tabular-nums">₹89,700</span> a year
+                </li>
+                <li>
+                  <strong>Monthly TDS:</strong> ₹89,700 ÷ 12 ={' '}
+                  <span className="font-mono font-semibold text-violet-800 tabular-nums">₹7,475</span>
+                </li>
+              </ol>
+            </section>
+
+            <section className="space-y-2.5 pt-1">
+              <h3 className="font-display text-xl font-bold text-slate-900">
+                Why your deduction might differ
+              </h3>
+              <p>
+                An estimate is only as good as the information behind it. Your employer bases TDS on the declarations
+                you submit, so a few things can change the figure:
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+                <li>Other income, such as interest or rent, that you haven&apos;t reported</li>
+                <li>Investment declarations submitted late</li>
+                <li>
+                  A job change mid-year, since your previous employer&apos;s deductions are included in the calculation
+                </li>
+              </ul>
+            </section>
+
+            <section className="space-y-2.5 pt-1">
+              <h3 className="font-display text-xl font-bold text-slate-900">
+                Other rules to know
+              </h3>
+              <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+                <li>
+                  <strong>Annual certificate:</strong> From this tax year, your TDS certificate is Form 130. Check it
+                  against your payslips when you file.
+                </li>
+                <li>
+                  <strong>PF withdrawals:</strong> A premature EPF withdrawal of ₹50,000 or more before five years of
+                  service attracts 10% TDS under Section 392, unless you submit the required declaration.
+                </li>
+                <li>
+                  <strong>PAN:</strong> Without a valid PAN, higher deduction rates apply, so keep it linked to your
+                  employer&apos;s records.
+                </li>
+              </ul>
+            </section>
+
+            {/* Editorial Note */}
+            <div className="bg-violet-50/70 border border-violet-200 rounded-xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <Info className="w-4 h-4 text-violet-700 shrink-0 mt-0.5" />
+              <p>
+                This is general information, not tax advice. Your employer&apos;s payroll system and a qualified tax
+                professional make the final call on your exact deduction.
+              </p>
+            </div>
           </div>
-
-          <h3 className="font-display text-xl font-bold text-slate-900 pt-2">
-            Worked example (new regime)
-          </h3>
-
-          <p>Say your gross annual salary is ₹14,50,000.</p>
-
-          <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
-            <li>
-              <strong>Net taxable income:</strong> ₹14,50,000 − ₹75,000 ={' '}
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">₹13,75,000</span>
-            </li>
-            <li>
-              <strong>Slab tax:</strong> ₹20,000 (5% band) + ₹40,000 (10% band) + ₹26,250 (15% on ₹1,75,000) ={' '}
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">₹86,250</span>
-            </li>
-            <li>
-              <strong>Add 4% cess</strong> of <span className="font-mono tabular-nums">₹3,450</span>, for a total of{' '}
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">₹89,700</span> a year
-            </li>
-            <li>
-              <strong>Monthly TDS:</strong> ₹89,700 ÷ 12 ={' '}
-              <span className="font-mono font-semibold text-violet-800 tabular-nums">₹7,475</span>
-            </li>
-          </ul>
-
-          <h3 className="font-display text-xl font-bold text-slate-900 pt-2">
-            Why your deduction might differ
-          </h3>
-
-          <p>
-            An estimate is only as good as the information behind it. Your employer bases TDS on the declarations you
-            submit, so a few things can change the figure:
-          </p>
-
-          <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
-            <li>Other income, such as interest or rent, that you haven&apos;t reported</li>
-            <li>Investment declarations submitted late</li>
-            <li>A job change mid-year, since your previous employer&apos;s deductions are included in the calculation</li>
-          </ul>
-
-          <h3 className="font-display text-xl font-bold text-slate-900 pt-2">Other rules to know</h3>
-
-          <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
-            <li>
-              <strong>Annual certificate:</strong> From this tax year, your TDS certificate is Form 130. Check it
-              against your payslips when you file.
-            </li>
-            <li>
-              <strong>PF withdrawals:</strong> A premature EPF withdrawal of ₹50,000 or more before five years of
-              service attracts 10% TDS under Section 392, unless you submit the required declaration.
-            </li>
-            <li>
-              <strong>PAN:</strong> Without a valid PAN, higher deduction rates apply, so keep it linked to your
-              employer&apos;s records.
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -195,19 +225,19 @@ export const PillarSeoSection: React.FC = () => {
         </div>
       </section>
 
-      {/* Conversational Hinglish FAQ Section */}
+      {/* English FAQ Section */}
       <section className="space-y-4">
         <div>
           <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
-            Frequently Asked Questions (Conversational Hinglish Guide)
+            Frequently Asked Questions
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Common questions Indian taxpayers ask about TDS, Form 15G/15H, HRA, and PF withdrawal.
+            Common questions Indian taxpayers ask about salary TDS, Form 130, Form 15G/15H, HRA, and EPF withdrawal.
           </p>
         </div>
 
         <div className="bg-white border border-violet-200/80 rounded-xl divide-y divide-violet-100">
-          {HINGLISH_FAQS.map((faq, idx) => {
+          {ENGLISH_FAQS.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
             return (
               <div key={faq.question}>
