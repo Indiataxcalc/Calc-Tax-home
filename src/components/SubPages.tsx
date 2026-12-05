@@ -84,6 +84,18 @@ const TdsNewRegimeBlogArticle: React.FC = () => {
         </div>
 
         <div className="px-6 sm:px-8 py-6 space-y-6 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+          <figure className="overflow-hidden rounded-xl border border-violet-200/80 bg-violet-50/40">
+            <img
+              src="/assets/tds-new-regime-2027.webp"
+              alt="TDS Calculator India – New Tax Regime FY 2026-27 (AY 2027-28) with ₹12,75,000 Tax-Free & ₹75,000 Standard Deduction"
+              width={1200}
+              height={670}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto object-cover block"
+            />
+          </figure>
+
           <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
             Wondering how much tax your employer will deduct from your salary this year? A TDS calculator for the new
             tax regime gives you a quick monthly estimate for FY 2026-27, which is assessed in AY 2027-28.
