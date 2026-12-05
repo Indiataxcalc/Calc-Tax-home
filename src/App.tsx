@@ -6,48 +6,7 @@ import { ClusterLinksGrid } from './components/ClusterLinksGrid';
 import { SubPages } from './components/SubPages';
 import { AuthorBox } from './components/AuthorBox';
 import { Footer } from './components/Footer';
-
-const ROUTE_TITLES: Record<string, string> = {
-  '/': 'calctax.in – TDS Calculator India, HRA Exemption & EPF Calculator (FY 2026-27)',
-  '/tds-calculator': 'TDS Calculator India (Sec 192, 194A, 194I/194IB) – FY 2026-27 | calctax.in',
-  '/tds-on-salary-calculator': 'TDS on Salary Calculator (Section 192) – FY 2026-27 | calctax.in',
-  '/tds-on-rent-calculator': 'TDS on Rent Calculator (Section 194IB & 194I) – FY 2026-27 | calctax.in',
-  '/tds-on-fd-calculator': 'TDS on FD Calculator (Section 194A) – FY 2026-27 | calctax.in',
-  '/hra-exemption-calculator': 'HRA Exemption Calculator (Section 10(13A)) – FY 2026-27 | calctax.in',
-  '/epf-interest-calculator': 'EPF Interest Calculator (8.25%) – FY 2026-27 | calctax.in',
-  '/pf-withdrawal-guide': 'EPF Withdrawal Online: Complete Rules, Procedure & Tax Guide (2026)',
-  '/form-15g-pf-withdrawal': 'Form 15G & 15H Guide for PF Withdrawal & FD | calctax.in',
-  '/tds-rates-2026-27': 'TDS Rates Chart FY 2026-27 (AY 2027-28) | calctax.in',
-  '/tds-vs-tcs': 'TDS vs TCS Difference Explained | calctax.in',
-  '/guides': 'EPF Withdrawal Online: Complete Rules, Procedure & Tax Guide (2026)',
-  '/about-us': 'About Us – Tax Calculator (calctax.in) | Indian TDS, HRA & EPF Tools',
-  '/contact-us': 'Contact Us – Tax Calculator (calctax.in) | Support & Business Inquiries',
-  '/disclaimer': 'Disclaimer – Tax Calculator (calctax.in) | Financial & Ad Disclosure',
-  '/privacy-policy': 'Privacy Policy – Tax Calculator (calctax.in) | Cookies & AdSense Policy',
-  '/terms-and-conditions': 'Terms & Conditions – Tax Calculator (calctax.in)',
-};
-
-const DEFAULT_META_DESCRIPTION =
-  'Calculate Indian TDS on Salary (192), FD Interest (194A), Rent (194I/194IB), HRA Exemption (10(13A)), and EPF Interest (8.25%) for FY 2026-27 on calctax.in.';
-
-const EPF_GUIDE_META_DESCRIPTION =
-  'Learn the complete EPF withdrawal procedure online. Check updated EPF withdrawal rules, claim status steps, forms, and taxability in simple terms.';
-
-const ROUTE_DESCRIPTIONS: Record<string, string> = {
-  '/about-us':
-    'Learn about Tax Calculator (calctax.in), founded by Sumit Roy to deliver free, verified FY 2026-27 Indian TDS, HRA Exemption, and EPF calculators.',
-  '/contact-us':
-    'Contact Tax Calculator (calctax.in) for TDS, HRA, or EPF calculator feedback, guide corrections, advertising partnerships, or privacy inquiries.',
-  '/disclaimer':
-    'Read the financial disclaimer, FY 2026-27 verification notice, and Google AdSense / monetization disclosure for Tax Calculator (calctax.in).',
-  '/privacy-policy':
-    'Privacy Policy for calctax.in detailing client-side calculator privacy, Google AdSense cookies, personalized ad opt-outs, and user data rights.',
-  '/terms-and-conditions':
-    'Terms and Conditions governing the use of Tax Calculator (calctax.in), calculation tools, educational guides, and third-party advertisements.',
-};
-
-const EPF_GUIDE_KEYWORDS =
-  'EPF Withdrawal, EPF withdrawal online, EPF withdrawal rules, EPF withdrawal procedure, EPF withdrawal claim status, EPF withdrawal taxability, EPF withdrawal limit';
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, getPageSeo, isValidRoute } from './data/pageSeo';
 
 function resolveInitialTool(path: string): { tab: CalculatorTab; sub: TdsSubTab } {
   if (path === '/hra-exemption-calculator') return { tab: 'hra', sub: 'salary' };
@@ -61,20 +20,24 @@ function resolveInitialTool(path: string): { tab: CalculatorTab; sub: TdsSubTab 
   return { tab: 'tds', sub: 'salary' };
 }
 
+function normalizePath(rawPath: string): string {
+  const cleaned = rawPath.length > 1 && rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath;
+  return isValidRoute(cleaned) ? cleaned : '/';
+}
+
 export default function App() {
-  const initialPath = typeof window !== 'undefined' ? window.location.pathname || '/' : '/';
+  const initialPath =
+    typeof window !== 'undefined' ? normalizePath(window.location.pathname || '/') : '/';
   const initialTools = resolveInitialTool(initialPath);
 
-  const [currentPath, setCurrentPath] = useState<string>(
-    ROUTE_TITLES[initialPath] ? initialPath : '/'
-  );
+  const [currentPath, setCurrentPath] = useState<string>(initialPath);
   const [activeTab, setActiveTab] = useState<CalculatorTab>(initialTools.tab);
   const [tdsSubTab, setTdsSubTab] = useState<TdsSubTab>(initialTools.sub);
 
   useEffect(() => {
     const onPopState = () => {
-      const nextPath = window.location.pathname || '/';
-      setCurrentPath(ROUTE_TITLES[nextPath] ? nextPath : '/');
+      const nextPath = normalizePath(window.location.pathname || '/');
+      setCurrentPath(nextPath);
       const resolved = resolveInitialTool(nextPath);
       setActiveTab(resolved.tab);
       setTdsSubTab(resolved.sub);
@@ -83,16 +46,20 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  // Apply per-page Demo SEO metadata + canonical + dynamic JSON-LD
   useEffect(() => {
-    const title = ROUTE_TITLES[currentPath] || ROUTE_TITLES['/'];
-    const isEpfGuide = currentPath === '/guides' || currentPath === '/pf-withdrawal-guide';
-    const description = isEpfGuide
-      ? EPF_GUIDE_META_DESCRIPTION
-      : ROUTE_DESCRIPTIONS[currentPath] || DEFAULT_META_DESCRIPTION;
+    const seo = getPageSeo(currentPath);
+    const canonicalUrl = `${SITE_URL}${seo.path === '/' ? '/' : seo.path}`;
+    const ogImage = seo.ogImage || DEFAULT_OG_IMAGE;
 
-    document.title = title;
+    document.title = seo.title;
 
-    const setMeta = (selector: string, attrName: 'name' | 'property', attrVal: string, content: string) => {
+    const setMeta = (
+      selector: string,
+      attrName: 'name' | 'property',
+      attrVal: string,
+      content: string
+    ) => {
       let el = document.querySelector<HTMLMetaElement>(selector);
       if (!el) {
         el = document.createElement('meta');
@@ -102,7 +69,6 @@ export default function App() {
       el.setAttribute('content', content);
     };
 
-    const canonicalUrl = `${window.location.origin}${currentPath === '/' ? '/' : currentPath}`;
     let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonicalEl) {
       canonicalEl = document.createElement('link');
@@ -111,27 +77,74 @@ export default function App() {
     }
     canonicalEl.setAttribute('href', canonicalUrl);
 
-    setMeta('meta[name="description"]', 'name', 'description', description);
+    setMeta('meta[name="description"]', 'name', 'description', seo.description);
+    setMeta('meta[name="keywords"]', 'name', 'keywords', seo.keywords);
+    setMeta('meta[name="robots"]', 'name', 'robots', seo.robots || 'index, follow');
+
+    setMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType || 'website');
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_NAME);
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
-    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
-    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
-    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
-    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
-    if (isEpfGuide) {
-      setMeta('meta[name="keywords"]', 'name', 'keywords', EPF_GUIDE_KEYWORDS);
-      setMeta(
-        'meta[property="og:image"]',
-        'property',
-        'og:image',
-        `${window.location.origin}/assets/epf-withdrawal-feature.jpg`
-      );
+    setMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
+    setMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
+
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
+    setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImage);
+
+    // Dynamic per-page JSON-LD (WebPage + BreadcrumbList)
+    const ldId = 'page-seo-jsonld';
+    let ldScript = document.getElementById(ldId) as HTMLScriptElement | null;
+    if (!ldScript) {
+      ldScript = document.createElement('script');
+      ldScript.id = ldId;
+      ldScript.type = 'application/ld+json';
+      document.head.appendChild(ldScript);
     }
+
+    const breadcrumbItems = [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+    ];
+    if (seo.path !== '/') {
+      breadcrumbItems.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: seo.breadcrumbLabel,
+        item: canonicalUrl,
+      });
+    }
+
+    const pageSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': seo.schemaType,
+          name: seo.title,
+          description: seo.description,
+          url: canonicalUrl,
+          inLanguage: 'en-IN',
+          image: ogImage,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbItems,
+        },
+      ],
+    };
+    ldScript.textContent = JSON.stringify(pageSchema);
   }, [currentPath]);
 
   const handleNavigate = (path: string, tool?: CalculatorTab, sub?: TdsSubTab) => {
-    const normalized = ROUTE_TITLES[path] ? path : '/';
-    if (tool) setActiveTab(tool);
-    if (sub) setTdsSubTab(sub);
+    const normalized = normalizePath(path);
+    const resolved = resolveInitialTool(normalized);
+    setActiveTab(tool ?? resolved.tab);
+    setTdsSubTab(sub ?? resolved.sub);
     if (window.location.pathname !== normalized) {
       window.history.pushState({}, '', normalized);
     }
@@ -140,13 +153,13 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#ECF8F2] text-slate-900 overflow-x-hidden">
-      {/* Subtle Light-Green Backdrop with Medium-Size Rupee (₹) Symbol Watermark Pattern */}
+    <div className="relative min-h-screen flex flex-col bg-[#F5F3FF] text-slate-900 overflow-x-hidden">
+      {/* Subtle Light-Violet Backdrop with Medium-Size Rupee (₹) Symbol Watermark Pattern */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none fixed inset-0 z-0 opacity-[0.065]"
+        className="pointer-events-none select-none fixed inset-0 z-0 opacity-[0.06]"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Ctext x='90' y='110' text-anchor='middle' font-family='Plus Jakarta Sans, Arial, sans-serif' font-size='64' font-weight='700' fill='%230F766E' transform='rotate(-15 90 90)'%3E%E2%82%B9%3C/text%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Ctext x='90' y='110' text-anchor='middle' font-family='Plus Jakarta Sans, Arial, sans-serif' font-size='64' font-weight='700' fill='%237C3AED' transform='rotate(-15 90 90)'%3E%E2%82%B9%3C/text%3E%3C/svg%3E")`,
           backgroundRepeat: 'repeat',
           backgroundSize: '180px 180px',
         }}
@@ -159,13 +172,14 @@ export default function App() {
           {currentPath === '/' ? (
             <>
               <CalculatorWorkspace
-                activeTab="tds"
+                activeTab={activeTab}
                 onTabChange={setActiveTab}
                 tdsSubTab={tdsSubTab}
                 onTdsSubTabChange={setTdsSubTab}
+                onNavigate={handleNavigate}
               />
               <ClusterLinksGrid onNavigate={handleNavigate} />
-              <PillarSeoSection />
+              <PillarSeoSection onNavigate={handleNavigate} />
             </>
           ) : (
             <SubPages
