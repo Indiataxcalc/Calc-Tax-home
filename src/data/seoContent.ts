@@ -70,33 +70,35 @@ export interface FaqItem {
   answer: string;
 }
 
-export const HINGLISH_FAQS: FaqItem[] = [
+export const ENGLISH_FAQS: FaqItem[] = [
   {
-    question: 'TDS kya hota hai?',
+    question: 'What is TDS on salary and how does it work?',
     answer:
-      'TDS (Tax Deducted at Source) ek advance tax collection system hai jisme payment karne wala person ya company (jaise aapka employer ya bank) aapko paise dene se pehle ek fixed percentage tax kaat kar Income Tax Department ko jama kar deta hai. Yeh aapke Form 26AS aur AIS mein reflect hota hai aur ITR file karte waqt adjust ho jata hai.',
+      'TDS (Tax Deducted at Source) is an advance tax collection mechanism where your employer estimates your full-year income tax liability and deducts a proportionate amount from your monthly salary before paying you. Under the Income-tax Act, 2025 (effective 1 April 2026), salary TDS is governed by Section 392 (replacing Section 192). Every deduction is reflected in your tax credit statement and adjusted when you file your ITR.',
   },
   {
-    question: 'Salary par TDS kaise bachega?',
+    question: 'How can I reduce monthly TDS on my salary for FY 2026-27?',
     answer:
-      'FY 2026-27 mein New Tax Regime ke tahat ₹12,00,000 tak ki taxable income (yani ₹75,000 standard deduction milakar ₹12,75,000 gross salary) par Section 87A rebate ke kaaran zero TDS lagta hai. Agar aapki salary isse zyada hai aur aap Old Tax Regime choose karte hain, toh HRA exemption (Section 10(13A)), Section 80C (₹1.5 lakh), Section 80D health insurance, aur NPS (80CCD(1B)) ke proofs submit karke aap apna monthly TDS bacha sakte hain.',
+      'Under the default New Tax Regime for FY 2026-27, you get a ₹75,000 standard deduction and a Section 87A rebate of up to ₹60,000, making taxable income up to ₹12,00,000 (₹12,75,000 gross salary) effectively tax-free with zero TDS. If your income is higher and you qualify for substantial deductions like HRA exemption (Section 10(13A)), Section 80C (₹1.5 lakh), Section 80D health insurance, or NPS, compare the Old Regime and submit your investment proofs to HR on time.',
   },
   {
-    question: 'FD par TDS kab kat-ta hai aur Form 15G/15H kya hai?',
+    question: 'When is TDS deducted on FD interest and what are Form 15G / 15H?',
     answer:
-      'Section 194A ke tahat agar ek financial year mein aapka total FD interest threshold limit (FY 2026-27 mein General citizens ke liye ₹50,000 aur Senior Citizens ke liye ₹1,00,000; earlier rules mein ₹40,000/₹50,000) cross karta hai, toh bank poore interest par 10% TDS (PAN link na hone par 20%) kaat-ta hai. Agar aapki total annual income tax-free limit ke andar hai, toh April mein Form 15G (below 60) ya Form 15H (60+) submit karke TDS rok sakte hain.',
+      'If your total fixed deposit interest in a financial year crosses the statutory threshold (₹50,000 for general citizens and ₹1,00,000 for senior citizens in FY 2026-27), banks deduct 10% TDS (or 20% without PAN). If your total annual taxable income is below the taxable limit, you can submit Form 15G (below age 60) or Form 15H (age 60+) at the start of the financial year to prevent TDS deduction.',
   },
   {
-    question: 'TDS return kab bharna hai aur Form 26QC kya hai?',
+    question: 'What is Form 130 and how is it different from Form 26QC?',
     answer:
-      'Employers aur businesses (Section 192, 194I, 194A, 194J) har mahine ki 7 tareekh tak TDS jama karte hain aur quarterly Form 24Q/26Q file karte hain. Agar aap salaried individual hain aur monthly rent ₹50,000 se zyada dete hain (Section 194IB), toh aapko saal ke aakhri mahine (March) mein 2% TDS kaat kar 30 days ke andar Form 26QC bharna hota hai.',
+      'From the FY 2026-27 tax year under the Income-tax Act, 2025, your annual salary TDS certificate is issued as Form 130—always match it against your monthly payslips before filing your return. Form 26QC, on the other hand, is a challan-cum-statement filed by salaried individuals or HUFs paying monthly house rent above ₹50,000 to report 2% rent TDS.',
   },
   {
-    question: 'PF se paise kaise nikale aur EPF interest tax-free hai kya?',
+    question: 'Is EPF withdrawal taxable and when does 10% TDS apply?',
     answer:
-      'EPFO UAN Unified Portal par Aadhaar, PAN aur bank KYC verify karke aap online Form 19 (final settlement) ya Form 31 (advance) se PF nikal sakte hain. FY 2026-27 mein EPF par 8.25% p.a. interest milta hai. Agar aapne 5 saal continuous service complete ki hai aur annual employee contribution ₹2,50,000 tak hai, toh poora PF corpus aur interest tax-free rehta hai.',
+      'EPF withdrawals after 5 years of continuous service are completely tax-free, and EPF earns 8.25% p.a. interest for FY 2026-27. However, a premature EPF withdrawal of ₹50,000 or more before completing 5 years of continuous service attracts 10% TDS under Section 392 (earlier Section 192A), unless you submit Form 15G/15H where eligible.',
   },
 ];
+
+export const HINGLISH_FAQS: FaqItem[] = ENGLISH_FAQS;
 
 export interface ClusterArticle {
   slug: string;
