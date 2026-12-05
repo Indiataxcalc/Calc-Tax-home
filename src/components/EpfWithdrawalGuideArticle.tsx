@@ -105,7 +105,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-teal-700 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-violet-700 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Calculators</span>
@@ -117,7 +117,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
         {/* Header & Meta */}
         <header className="space-y-3 border-b border-slate-200 pb-6">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-            <span className="text-teal-700 font-semibold">PF Withdrawal &amp; Tax Guide</span>
+            <span className="text-violet-700 font-semibold">PF Withdrawal &amp; Tax Guide</span>
             <span aria-hidden="true">·</span>
             <span>Updated for 2026 EPFO &amp; Income Tax Rules</span>
             <span aria-hidden="true">·</span>
@@ -129,7 +129,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
           </h1>
 
           <figure className="pt-2 pb-1">
-            <div className="overflow-hidden rounded-xl border border-slate-200 bg-emerald-50/40">
+            <div className="overflow-hidden rounded-xl border border-slate-200 bg-violet-50/60">
               <picture>
                 <source srcSet="/assets/epf-withdrawal-feature.webp" type="image/webp" />
                 <img
@@ -164,7 +164,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
             <button
               type="button"
               onClick={() => onNavigate('/epf-interest-calculator', 'epf')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors"
             >
               <Calculator className="w-4 h-4" />
               <span>Open EPF Interest Calculator (8.25%)</span>
@@ -172,7 +172,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
             <button
               type="button"
               onClick={() => onNavigate('/form-15g-pf-withdrawal', 'tds', 'fd')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-teal-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-violet-800 bg-violet-50 border border-violet-200 hover:bg-violet-100 rounded-lg transition-colors"
             >
               <FileText className="w-4 h-4" />
               <span>Form 15G / 15H Rules for PF</span>
@@ -191,8 +191,8 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-5 space-y-2.5">
-              <div className="flex items-center gap-2 text-teal-800 font-display font-bold text-base">
+            <div className="bg-violet-50/75 border border-violet-200 rounded-xl p-5 space-y-2.5">
+              <div className="flex items-center gap-2 text-violet-800 font-display font-bold text-base">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <h3>Full Withdrawal (Final Settlement)</h3>
               </div>
@@ -212,7 +212,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
 
             <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-2.5">
               <div className="flex items-center gap-2 text-slate-900 font-display font-bold text-base">
-                <Clock className="w-4 h-4 text-teal-700 shrink-0" />
+                <Clock className="w-4 h-4 text-violet-700 shrink-0" />
                 <h3>Partial Withdrawal (EPF Advance)</h3>
               </div>
               <p className="text-sm text-slate-700 leading-relaxed">
@@ -288,7 +288,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
                 key={step.title}
                 className="flex gap-3.5 bg-slate-50/80 border border-slate-200 rounded-lg p-4"
               >
-                <span className="w-7 h-7 rounded-full bg-teal-700 text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-7 h-7 rounded-full bg-violet-600 text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">
                   {index + 1}
                 </span>
                 <div className="space-y-1.5 text-sm text-slate-700">
@@ -318,8 +318,8 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-5 space-y-2">
-              <div className="flex items-center gap-2 font-display font-bold text-teal-900 text-base">
+            <div className="bg-violet-50/80 border border-violet-200 rounded-xl p-5 space-y-2">
+              <div className="flex items-center gap-2 font-display font-bold text-violet-900 text-base">
                 <ShieldCheck className="w-4 h-4 shrink-0" />
                 <h3>After 5 Years of Continuous Service</h3>
               </div>
@@ -359,12 +359,12 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
               <tbody className="divide-y divide-slate-200 text-slate-700">
                 <tr>
                   <td className="py-2.5 px-4 font-medium text-slate-900">5+ Years Continuous Service</td>
-                  <td className="py-2.5 px-4 font-mono font-semibold text-teal-800">0% (Tax-Free)</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold text-violet-800">0% (Tax-Free)</td>
                   <td className="py-2.5 px-4">Automatically exempt; transfer PF on job switch</td>
                 </tr>
                 <tr>
                   <td className="py-2.5 px-4 font-medium text-slate-900">&lt; 5 Years &amp; Amount &lt; ₹50,000</td>
-                  <td className="py-2.5 px-4 font-mono font-semibold text-teal-800">0% (No TDS)</td>
+                  <td className="py-2.5 px-4 font-mono font-semibold text-violet-800">0% (No TDS)</td>
                   <td className="py-2.5 px-4">Below Section 192A threshold</td>
                 </tr>
                 <tr>
@@ -385,7 +385,7 @@ export const EpfWithdrawalGuideArticle: React.FC<EpfWithdrawalGuideArticleProps>
         {/* Section 4: FAQs */}
         <section className="space-y-4 pt-2 border-t border-slate-200">
           <div className="flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-teal-700 shrink-0" />
+            <HelpCircle className="w-5 h-5 text-violet-700 shrink-0" />
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900">
               Frequently Asked Questions (FAQs)
             </h2>

@@ -54,6 +54,7 @@ interface CalculatorWorkspaceProps {
   onTabChange: (tab: CalculatorTab) => void;
   tdsSubTab: TdsSubTab;
   onTdsSubTabChange: (sub: TdsSubTab) => void;
+  onNavigate?: (path: string, tool?: CalculatorTab, tdsSubTab?: TdsSubTab) => void;
   compactTitle?: string;
 }
 
@@ -108,6 +109,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
   activeTab,
   tdsSubTab,
   onTdsSubTabChange,
+  onNavigate,
   compactTitle,
 }) => {
   // Draft input states
@@ -427,62 +429,99 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
       {/* Compact Zero-Scroll Heading + Verification Meta */}
       <div className="mb-4 sm:mb-5">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500 mb-1">
-          <span className="text-teal-700 font-semibold">Last verified for FY 2026-27</span>
+          <span className="text-violet-700 font-semibold">Last verified for FY 2026-27</span>
           <span aria-hidden="true">·</span>
           <span>AY 2027-28</span>
           <span aria-hidden="true">·</span>
           <span>Updated as per Income Tax Act</span>
         </div>
         <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight [text-wrap:balance]">
-          {compactTitle || 'TDS Calculator India (FY 2026-27)'}
+          {compactTitle || 'Salary TDS Calculator India 2027'}
         </h1>
       </div>
 
       {/* Main Calculator Card (Single Elevation Level, Hairline Border) */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-violet-200/80 rounded-xl overflow-hidden shadow-[0_2px_10px_rgba(109,40,217,0.05)]">
         {/* Sub-Toolbar for TDS Calculator */}
         {activeTab === 'tds' && (
-          <div className="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5 overflow-x-auto" role="tablist" aria-label="TDS sections">
-              <button
-                type="button"
+          <div className="px-4 sm:px-6 py-3 bg-violet-50/70 border-b border-violet-200/70 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5 overflow-x-auto" role="tablist" aria-label="Tax calculators">
+              <a
+                href="/tds-on-salary-calculator"
                 role="tab"
                 aria-selected={tdsSubTab === 'salary'}
-                onClick={() => onTdsSubTabChange('salary')}
-                className={`min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  if (onNavigate) onNavigate('/tds-on-salary-calculator', 'tds', 'salary');
+                  else onTdsSubTabChange('salary');
+                }}
+                className={`inline-flex items-center min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                   tdsSubTab === 'salary'
-                    ? 'bg-teal-700 text-white'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'
+                    ? 'bg-violet-600 text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-violet-200 hover:border-violet-400 hover:text-violet-700'
                 }`}
               >
                 Salary (Sec 192)
-              </button>
-              <button
-                type="button"
+              </a>
+              <a
+                href="/tds-on-fd-calculator"
                 role="tab"
                 aria-selected={tdsSubTab === 'fd'}
-                onClick={() => onTdsSubTabChange('fd')}
-                className={`min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  if (onNavigate) onNavigate('/tds-on-fd-calculator', 'tds', 'fd');
+                  else onTdsSubTabChange('fd');
+                }}
+                className={`inline-flex items-center min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                   tdsSubTab === 'fd'
-                    ? 'bg-teal-700 text-white'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'
+                    ? 'bg-violet-600 text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-violet-200 hover:border-violet-400 hover:text-violet-700'
                 }`}
               >
                 FD Interest (Sec 194A)
-              </button>
-              <button
-                type="button"
+              </a>
+              <a
+                href="/tds-on-rent-calculator"
                 role="tab"
                 aria-selected={tdsSubTab === 'rent'}
-                onClick={() => onTdsSubTabChange('rent')}
-                className={`min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  if (onNavigate) onNavigate('/tds-on-rent-calculator', 'tds', 'rent');
+                  else onTdsSubTabChange('rent');
+                }}
+                className={`inline-flex items-center min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                   tdsSubTab === 'rent'
-                    ? 'bg-teal-700 text-white'
-                    : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'
+                    ? 'bg-violet-600 text-white shadow-sm'
+                    : 'bg-white text-slate-700 border border-violet-200 hover:border-violet-400 hover:text-violet-700'
                 }`}
               >
                 Rent (Sec 194I / 194IB)
-              </button>
+              </a>
+              <a
+                href="/hra-exemption-calculator"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  if (onNavigate) onNavigate('/hra-exemption-calculator', 'hra');
+                }}
+                className="inline-flex items-center min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-violet-200 hover:border-violet-400 hover:text-violet-700"
+              >
+                HRA Exemption
+              </a>
+              <a
+                href="/epf-interest-calculator"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  if (onNavigate) onNavigate('/epf-interest-calculator', 'epf');
+                }}
+                className="inline-flex items-center min-h-[38px] px-3.5 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 bg-white text-slate-700 border border-violet-200 hover:border-violet-400 hover:text-violet-700"
+              >
+                EPF (8.25%)
+              </a>
             </div>
 
             {hasActiveResult && (
@@ -490,16 +529,16 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyResult}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-lg transition-colors whitespace-nowrap"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-teal-700" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-violet-700" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(activeSummaryText + '\n\nCalculated via calctax.in')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-violet-900 bg-violet-50 border border-violet-200 hover:bg-violet-100 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>WhatsApp</span>
@@ -507,7 +546,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-3.5 h-3.5 shrink-0" />
                   <span>PDF</span>
@@ -519,7 +558,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
 
         {/* Sub-Toolbar for HRA / EPF */}
         {activeTab !== 'tds' && (
-          <div className="px-4 sm:px-6 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3 bg-violet-50/70 border-b border-violet-200/70 flex items-center justify-between gap-3">
             <p className="text-xs sm:text-sm font-semibold text-slate-800">
               {activeTab === 'hra'
                 ? 'HRA Exemption Calculator — Section 10(13A)'
@@ -530,16 +569,16 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyResult}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-violet-700 bg-violet-50 hover:bg-violet-100 rounded-lg transition-colors whitespace-nowrap"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-teal-700" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-violet-700" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(activeSummaryText + '\n\nCalculated via calctax.in')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-violet-900 bg-violet-50 border border-violet-200 hover:bg-violet-100 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>WhatsApp</span>
@@ -547,7 +586,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-3.5 h-3.5 shrink-0" />
                   <span>PDF</span>
@@ -583,7 +622,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setSalaryDraft({ ...salaryDraft, annualGrossSalary: e.target.value });
                         if (salaryResult) setSalaryDirty(true);
                       }}
-                      className="w-full min-h-[44px] pl-8 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700 focus:border-teal-700"
+                      className="w-full min-h-[44px] pl-8 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600 focus:border-violet-600"
                       placeholder="e.g. 1450000"
                     />
                   </div>
@@ -622,7 +661,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`min-h-[44px] px-3 py-2 text-sm font-semibold rounded-lg border transition-colors ${
                         salaryDraft.regime === 'new'
-                          ? 'bg-teal-50 border-teal-700 text-teal-900'
+                          ? 'bg-violet-50 border-violet-600 text-violet-900'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -636,7 +675,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`min-h-[44px] px-3 py-2 text-sm font-semibold rounded-lg border transition-colors ${
                         salaryDraft.regime === 'old'
-                          ? 'bg-teal-50 border-teal-700 text-teal-900'
+                          ? 'bg-violet-50 border-violet-600 text-violet-900'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -658,7 +697,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                           setSalaryDraft({ ...salaryDraft, ageGroup: e.target.value as AgeBracket });
                           if (salaryResult) setSalaryDirty(true);
                         }}
-                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                       >
                         <option value="below60">Below 60 Years (₹2.5L Exempt)</option>
                         <option value="60to80">Senior Citizen 60–80 Years (₹3L Exempt)</option>
@@ -681,7 +720,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                             setSalaryDraft({ ...salaryDraft, deductionsChapter6A: e.target.value });
                             if (salaryResult) setSalaryDirty(true);
                           }}
-                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                         />
                       </div>
                       <div>
@@ -698,7 +737,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                             setSalaryDraft({ ...salaryDraft, hraExemption: e.target.value });
                             if (salaryResult) setSalaryDirty(true);
                           }}
-                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                         />
                       </div>
                     </div>
@@ -735,7 +774,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setFdDraft({ ...fdDraft, annualInterest: e.target.value });
                         if (fdResult) setFdDirty(true);
                       }}
-                      className="w-full min-h-[44px] pl-8 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] pl-8 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                 </div>
@@ -751,7 +790,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`min-h-[44px] px-3 py-2 text-sm font-semibold rounded-lg border transition-colors ${
                         fdDraft.category === 'general'
-                          ? 'bg-teal-50 border-teal-700 text-teal-900'
+                          ? 'bg-violet-50 border-violet-600 text-violet-900'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -765,7 +804,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`min-h-[44px] px-3 py-2 text-sm font-semibold rounded-lg border transition-colors ${
                         fdDraft.category === 'senior'
-                          ? 'bg-teal-50 border-teal-700 text-teal-900'
+                          ? 'bg-violet-50 border-violet-600 text-violet-900'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -785,7 +824,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       setFdDraft({ ...fdDraft, limitStandard: e.target.value as FdLimitStandard });
                       if (fdResult) setFdDirty(true);
                     }}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                   >
                     <option value="fy2627">FY 2026-27 Limit (₹50,000 General / ₹1,00,000 Senior)</option>
                     <option value="legacy">Earlier Limit (₹40,000 General / ₹50,000 Senior)</option>
@@ -801,7 +840,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setFdDraft({ ...fdDraft, hasPan: e.target.checked });
                         if (fdResult) setFdDirty(true);
                       }}
-                      className="w-4 h-4 accent-teal-700 rounded"
+                      className="w-4 h-4 accent-violet-600 rounded"
                     />
                     <span className="text-sm text-slate-800">
                       PAN linked with bank (10% TDS; otherwise 20% u/s 206AA)
@@ -817,7 +856,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setFdDraft({ ...fdDraft, form15Submitted: e.target.checked });
                         if (fdResult) setFdDirty(true);
                       }}
-                      className="w-4 h-4 accent-teal-700 rounded disabled:opacity-50"
+                      className="w-4 h-4 accent-violet-600 rounded disabled:opacity-50"
                     />
                     <span className={`text-sm ${fdDraft.hasPan ? 'text-slate-800' : 'text-slate-400'}`}>
                       Form 15G / 15H submitted to bank (Total income tax-exempt)
@@ -845,7 +884,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setRentDraft({ ...rentDraft, monthlyRent: e.target.value });
                         if (rentResult) setRentDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                   <div>
@@ -863,7 +902,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setRentDraft({ ...rentDraft, monthsOccupied: e.target.value });
                         if (rentResult) setRentDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                 </div>
@@ -879,7 +918,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       setRentDraft({ ...rentDraft, section: e.target.value as RentSectionType });
                       if (rentResult) setRentDirty(true);
                     }}
-                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                   >
                     <option value="194IB">Sec 194IB — Individual / HUF (Non-Audit) · 2%</option>
                     <option value="194I_building">Sec 194I(b) — Business / Building Rent · 10%</option>
@@ -895,7 +934,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       setRentDraft({ ...rentDraft, hasPan: e.target.checked });
                       if (rentResult) setRentDirty(true);
                     }}
-                    className="w-4 h-4 accent-teal-700 rounded"
+                    className="w-4 h-4 accent-violet-600 rounded"
                   />
                   <span className="text-sm text-slate-800">
                     Landlord PAN provided (20% TDS applies without PAN)
@@ -918,7 +957,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                         hraDraft.period === 'monthly'
-                          ? 'bg-white text-teal-800 shadow-sm'
+                          ? 'bg-white text-violet-800 shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -932,7 +971,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors ${
                         hraDraft.period === 'annual'
-                          ? 'bg-white text-teal-800 shadow-sm'
+                          ? 'bg-white text-violet-800 shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
@@ -956,7 +995,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setHraDraft({ ...hraDraft, basicSalary: e.target.value });
                         if (hraResult) setHraDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                   <div>
@@ -973,7 +1012,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setHraDraft({ ...hraDraft, da: e.target.value });
                         if (hraResult) setHraDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                 </div>
@@ -993,7 +1032,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setHraDraft({ ...hraDraft, hraReceived: e.target.value });
                         if (hraResult) setHraDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                   <div>
@@ -1010,7 +1049,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setHraDraft({ ...hraDraft, rentPaid: e.target.value });
                         if (hraResult) setHraDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                 </div>
@@ -1026,7 +1065,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`min-h-[44px] px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors ${
                         hraDraft.isMetro
-                          ? 'bg-teal-50 border-teal-700 text-teal-900'
+                          ? 'bg-violet-50 border-violet-600 text-violet-900'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -1040,7 +1079,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       }}
                       className={`min-h-[44px] px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-colors ${
                         !hraDraft.isMetro
-                          ? 'bg-teal-50 border-teal-700 text-teal-900'
+                          ? 'bg-violet-50 border-violet-600 text-violet-900'
                           : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
                       }`}
                     >
@@ -1069,7 +1108,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setEpfDraft({ ...epfDraft, monthlyBasicDa: e.target.value });
                         if (epfResult) setEpfDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                   <div>
@@ -1086,7 +1125,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setEpfDraft({ ...epfDraft, openingBalance: e.target.value });
                         if (epfResult) setEpfDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                 </div>
@@ -1108,7 +1147,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setEpfDraft({ ...epfDraft, employeePercent: e.target.value });
                         if (epfResult) setEpfDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                   <div>
@@ -1122,7 +1161,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setEpfDraft({ ...epfDraft, employerRule: e.target.value as EmployerEpfRule });
                         if (epfResult) setEpfDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                     >
                       <option value="standard_367">Standard (3.67% EPF + 8.33% EPS)</option>
                       <option value="eps_capped">EPS Capped ₹1,250/mo (Rest to EPF)</option>
@@ -1147,7 +1186,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setEpfDraft({ ...epfDraft, currentAge: e.target.value });
                         if (epfResult) setEpfDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                   <div>
@@ -1165,7 +1204,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setEpfDraft({ ...epfDraft, retirementAge: e.target.value });
                         if (epfResult) setEpfDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                   <div>
@@ -1183,7 +1222,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         setEpfDraft({ ...epfDraft, annualIncrementPercent: e.target.value });
                         if (epfResult) setEpfDirty(true);
                       }}
-                      className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-teal-700"
+                      className="w-full min-h-[44px] px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
                 </div>
@@ -1194,7 +1233,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
             <div className="pt-2 flex items-center gap-3">
               <button
                 type="submit"
-                className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm sm:text-base font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-teal-700"
+                className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm sm:text-base font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-violet-600"
               >
                 <span>Calculate</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1228,7 +1267,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       <p className="text-xs font-medium text-slate-500">
                         Estimated Monthly TDS (Section 192)
                       </p>
-                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-teal-800 tabular-nums mt-0.5">
+                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-violet-800 tabular-nums mt-0.5">
                         {formatINR(salaryResult.monthlyTds)}
                         <span className="text-sm font-normal text-slate-500">/mo</span>
                       </p>
@@ -1253,14 +1292,14 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                     </div>
                     <div className="flex justify-between">
                       <dt className="text-slate-600">Standard Deduction</dt>
-                      <dd className="font-mono font-medium text-teal-700 tabular-nums">
+                      <dd className="font-mono font-medium text-violet-700 tabular-nums">
                         − {formatINR(salaryResult.standardDeduction)}
                       </dd>
                     </div>
                     {salaryResult.otherDeductions > 0 && (
                       <div className="flex justify-between">
                         <dt className="text-slate-600">HRA + Chapter VI-A Deductions</dt>
-                        <dd className="font-mono font-medium text-teal-700 tabular-nums">
+                        <dd className="font-mono font-medium text-violet-700 tabular-nums">
                           − {formatINR(salaryResult.otherDeductions)}
                         </dd>
                       </div>
@@ -1278,13 +1317,13 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                     {salaryResult.rebate87A > 0 && (
                       <div className="flex justify-between">
                         <dt className="text-slate-600">Section 87A Rebate</dt>
-                        <dd className="font-mono text-teal-700 tabular-nums">− {formatINR(salaryResult.rebate87A)}</dd>
+                        <dd className="font-mono text-violet-700 tabular-nums">− {formatINR(salaryResult.rebate87A)}</dd>
                       </div>
                     )}
                     {salaryResult.marginalRelief > 0 && (
                       <div className="flex justify-between">
                         <dt className="text-slate-600">87A Marginal Relief</dt>
-                        <dd className="font-mono text-teal-700 tabular-nums">
+                        <dd className="font-mono text-violet-700 tabular-nums">
                           − {formatINR(salaryResult.marginalRelief)}
                         </dd>
                       </div>
@@ -1305,14 +1344,14 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                     {salaryResult.savingsVsAlternate === 0 ? (
                       <span>Both regimes yield identical tax liability ({formatINR(salaryResult.totalAnnualTax)}).</span>
                     ) : salaryResult.recommendedRegime === salaryResult.regime ? (
-                      <span className="text-teal-800 font-medium">
+                      <span className="text-violet-800 font-medium">
                         {salaryResult.regime === 'new' ? 'New Regime' : 'Old Regime'} saves you{' '}
                         <strong className="font-mono tabular-nums">{formatINR(salaryResult.savingsVsAlternate)}</strong>{' '}
                         annually compared to the {salaryResult.regime === 'new' ? 'Old' : 'New'} Regime (
                         {formatINR(salaryResult.alternateRegimeTax)}).
                       </span>
                     ) : (
-                      <span className="text-blue-800 font-medium">
+                      <span className="text-purple-800 font-medium">
                         Switching to the {salaryResult.recommendedRegime === 'new' ? 'New' : 'Old'} Regime could save{' '}
                         <strong className="font-mono tabular-nums">{formatINR(salaryResult.savingsVsAlternate)}</strong>{' '}
                         annually ({formatINR(salaryResult.alternateRegimeTax)} total tax).
@@ -1359,7 +1398,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-slate-200">
                     <div>
                       <p className="text-xs font-medium text-slate-500">Estimated TDS Deducted (Sec 194A)</p>
-                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-teal-800 tabular-nums mt-0.5">
+                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-violet-800 tabular-nums mt-0.5">
                         {formatINR(fdResult.tdsAmount)}
                       </p>
                     </div>
@@ -1416,7 +1455,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       <p className="text-xs font-medium text-slate-500">
                         Total TDS ({rentDraft.section === '194IB' ? 'Sec 194IB' : 'Sec 194I'})
                       </p>
-                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-teal-800 tabular-nums mt-0.5">
+                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-violet-800 tabular-nums mt-0.5">
                         {formatINR(rentResult.totalTds)}
                       </p>
                     </div>
@@ -1445,7 +1484,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                     {rentDraft.section !== '194IB' && (
                       <div className="flex justify-between">
                         <dt className="text-slate-600">Monthly TDS Deduction</dt>
-                        <dd className="font-mono font-semibold text-teal-800 tabular-nums">
+                        <dd className="font-mono font-semibold text-violet-800 tabular-nums">
                           {formatINR(rentResult.monthlyTds)} / month
                         </dd>
                       </div>
@@ -1471,7 +1510,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-slate-200">
                     <div>
                       <p className="text-xs font-medium text-slate-500">Annual Exempt HRA (Sec 10(13A))</p>
-                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-teal-800 tabular-nums mt-0.5">
+                      <p className="font-mono text-3xl sm:text-4xl font-semibold text-violet-800 tabular-nums mt-0.5">
                         {formatINR(hraResult.annualExemptHra)}
                       </p>
                       <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
@@ -1497,7 +1536,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       <div
                         className={`flex justify-between p-2.5 rounded-lg border ${
                           hraResult.limitingClause === 1
-                            ? 'bg-teal-50 border-teal-300 font-semibold text-teal-950'
+                            ? 'bg-violet-50 border-violet-300 font-semibold text-violet-950'
                             : 'bg-white border-slate-200 text-slate-700'
                         }`}
                       >
@@ -1507,7 +1546,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       <div
                         className={`flex justify-between p-2.5 rounded-lg border ${
                           hraResult.limitingClause === 2
-                            ? 'bg-teal-50 border-teal-300 font-semibold text-teal-950'
+                            ? 'bg-violet-50 border-violet-300 font-semibold text-violet-950'
                             : 'bg-white border-slate-200 text-slate-700'
                         }`}
                       >
@@ -1517,7 +1556,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       <div
                         className={`flex justify-between p-2.5 rounded-lg border ${
                           hraResult.limitingClause === 3
-                            ? 'bg-teal-50 border-teal-300 font-semibold text-teal-950'
+                            ? 'bg-violet-50 border-violet-300 font-semibold text-violet-950'
                             : 'bg-white border-slate-200 text-slate-700'
                         }`}
                       >
@@ -1550,7 +1589,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         type="button"
                         onClick={() => setEpfView('fy')}
                         className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
-                          epfView === 'fy' ? 'bg-white text-teal-800 shadow-sm' : 'text-slate-700'
+                          epfView === 'fy' ? 'bg-white text-violet-800 shadow-sm' : 'text-slate-700'
                         }`}
                       >
                         FY 2026-27 Interest
@@ -1559,13 +1598,13 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         type="button"
                         onClick={() => setEpfView('retirement')}
                         className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
-                          epfView === 'retirement' ? 'bg-white text-teal-800 shadow-sm' : 'text-slate-700'
+                          epfView === 'retirement' ? 'bg-white text-violet-800 shadow-sm' : 'text-slate-700'
                         }`}
                       >
                         Retirement Corpus ({epfResult.yearsToRetire}y)
                       </button>
                     </div>
-                    <span className="text-xs font-mono font-semibold text-teal-800">Rate: 8.25% p.a.</span>
+                    <span className="text-xs font-mono font-semibold text-violet-800">Rate: 8.25% p.a.</span>
                   </div>
 
                   {epfView === 'fy' ? (
@@ -1573,7 +1612,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <div>
                           <p className="text-xs font-medium text-slate-500">FY 2026-27 Interest Earned</p>
-                          <p className="font-mono text-3xl font-semibold text-teal-800 tabular-nums mt-0.5">
+                          <p className="font-mono text-3xl font-semibold text-violet-800 tabular-nums mt-0.5">
                             {formatINR(epfResult.annualInterestEarned)}
                           </p>
                         </div>
@@ -1624,7 +1663,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                                 <td className="py-1 px-2 text-right text-slate-900">
                                   {formatINR(m.closingBeforeInterest)}
                                 </td>
-                                <td className="py-1 px-2.5 text-right text-teal-700">
+                                <td className="py-1 px-2.5 text-right text-violet-700">
                                   +{formatINR(m.monthlyInterest)}
                                 </td>
                               </tr>
@@ -1639,7 +1678,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         <p className="text-xs font-medium text-slate-500">
                           Projected EPF Corpus at Age {epfDraft.retirementAge} ({epfResult.yearsToRetire} years)
                         </p>
-                        <p className="font-mono text-3xl sm:text-4xl font-semibold text-teal-800 tabular-nums mt-0.5">
+                        <p className="font-mono text-3xl sm:text-4xl font-semibold text-violet-800 tabular-nums mt-0.5">
                           {formatINRCompact(epfResult.projectedRetirementCorpus)}
                         </p>
                         <p className="font-mono text-xs text-slate-500 tabular-nums mt-0.5">
@@ -1656,7 +1695,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                         </div>
                         <div className="flex justify-between">
                           <dt className="text-slate-600">Total Compounded Interest (8.25%)</dt>
-                          <dd className="font-mono font-semibold text-teal-700 tabular-nums">
+                          <dd className="font-mono font-semibold text-violet-700 tabular-nums">
                             + {formatINR(epfResult.totalInterestAtRetirement)}
                           </dd>
                         </div>
@@ -1684,7 +1723,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyResult}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-white bg-purple-700 hover:bg-purple-800 rounded-lg transition-colors whitespace-nowrap"
                 >
                   {copied ? <Check className="w-4 h-4 shrink-0" /> : <Copy className="w-4 h-4 shrink-0" />}
                   <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -1693,7 +1732,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                   href={`https://wa.me/?text=${encodeURIComponent(activeSummaryText + '\n\nCalculated via calctax.in')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-emerald-950 bg-emerald-100 border border-emerald-200 hover:bg-emerald-200 rounded-lg transition-colors whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-violet-950 bg-violet-100 border border-violet-200 hover:bg-violet-200 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <WhatsAppIcon className="w-4 h-4 shrink-0" />
                   <span>WhatsApp</span>
@@ -1701,7 +1740,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <FileDown className="w-4 h-4 shrink-0" />
                   <span>PDF</span>
@@ -1717,7 +1756,7 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
 
 const EmptyResultPrompt: React.FC<{ title: string; description: string }> = ({ title, description }) => (
   <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center px-4 py-8">
-    <div className="w-11 h-11 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 mb-3">
+    <div className="w-11 h-11 rounded-full bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-700 mb-3">
       <Calculator className="w-5 h-5" />
     </div>
     <h2 className="font-display text-base font-bold text-slate-900">{title}</h2>

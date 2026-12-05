@@ -50,7 +50,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
       <button
         type="button"
         onClick={() => onNavigate('/')}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-teal-700 transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-violet-700 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Tax Calculator Home</span>
@@ -66,7 +66,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 space-y-7">
           <header className="space-y-3 border-b border-slate-200 pb-6">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-              <span className="text-teal-700 font-semibold">About calctax.in</span>
+              <span className="text-violet-700 font-semibold">About calctax.in</span>
               <span aria-hidden="true">·</span>
               <span>Indian Personal Finance &amp; Tax Tools</span>
               <span aria-hidden="true">·</span>
@@ -84,7 +84,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
           </header>
 
           {/* Publisher Card */}
-          <section className="bg-emerald-50/50 border border-emerald-200 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
+          <section className="bg-violet-50/70 border border-violet-200 rounded-xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-5">
             <img
               src="/assets/aistudio/IMG_20241112_153310217_HDR_AE_86169a88.jpg"
               alt="Sumit Roy – Founder and Publisher at calctax.in"
@@ -92,7 +92,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
               className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl object-cover object-center border border-slate-200 shrink-0"
             />
             <div className="space-y-1.5 text-sm text-slate-700">
-              <p className="text-xs font-semibold uppercase tracking-wider text-teal-800">
+              <p className="text-xs font-semibold uppercase tracking-wider text-violet-800">
                 Founder &amp; Independent Publisher
               </p>
               <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900">Sumit Roy</h2>
@@ -102,12 +102,12 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
               </p>
               <div className="pt-1 flex flex-wrap gap-x-5 gap-y-1.5 text-xs sm:text-sm text-slate-600">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-teal-700 shrink-0" />
+                  <MapPin className="w-4 h-4 text-violet-700 shrink-0" />
                   <span>Bamangachi, Murali, North 24 Parganas, West Bengal, India</span>
                 </span>
                 <a
                   href="mailto:sumitroy2110@gmail.com"
-                  className="inline-flex items-center gap-1.5 text-blue-700 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-violet-700 hover:underline"
                 >
                   <Mail className="w-4 h-4 shrink-0" />
                   <span>sumitroy2110@gmail.com</span>
@@ -145,7 +145,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
               ].map((item) => (
                 <div key={item.title} className="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-1">
                   <div className="flex items-center gap-2 font-display font-bold text-slate-900 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-teal-700 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-violet-700 shrink-0" />
                     <span>{item.title}</span>
                   </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
@@ -181,7 +181,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors"
             >
               <Calculator className="w-4 h-4" />
               <span>Try TDS Calculator</span>
@@ -189,7 +189,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             <button
               type="button"
               onClick={() => onNavigate('/contact-us')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-teal-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-violet-800 bg-violet-50 border border-violet-200 hover:bg-violet-100 rounded-lg transition-colors"
             >
               <Mail className="w-4 h-4" />
               <span>Contact Our Team</span>
@@ -208,7 +208,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 space-y-7">
           <header className="space-y-3 border-b border-slate-200 pb-6">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-              <span className="text-teal-700 font-semibold">Support &amp; Inquiries</span>
+              <span className="text-violet-700 font-semibold">Support &amp; Inquiries</span>
               <span aria-hidden="true">·</span>
               <span>calctax.in</span>
               <span aria-hidden="true">·</span>
@@ -227,17 +227,17 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* Direct Contact Details */}
             <div className="md:col-span-5 space-y-4">
-              <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-5 space-y-4">
+              <div className="bg-violet-50/75 border border-violet-200 rounded-xl p-5 space-y-4">
                 <h2 className="font-display text-base font-bold text-slate-900">Official Contact Details</h2>
 
                 <div className="space-y-3 text-sm text-slate-700">
                   <div className="flex items-start gap-2.5">
-                    <Mail className="w-4 h-4 text-teal-700 shrink-0 mt-1" />
+                    <Mail className="w-4 h-4 text-violet-700 shrink-0 mt-1" />
                     <div>
                       <p className="font-semibold text-slate-900">Email Support</p>
                       <a
                         href="mailto:sumitroy2110@gmail.com"
-                        className="text-blue-700 hover:underline break-all"
+                        className="text-violet-700 hover:underline break-all"
                       >
                         sumitroy2110@gmail.com
                       </a>
@@ -245,7 +245,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
                   </div>
 
                   <div className="flex items-start gap-2.5">
-                    <MapPin className="w-4 h-4 text-teal-700 shrink-0 mt-1" />
+                    <MapPin className="w-4 h-4 text-violet-700 shrink-0 mt-1" />
                     <div>
                       <p className="font-semibold text-slate-900">Publisher Location</p>
                       <p className="text-slate-600">
@@ -297,7 +297,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                   placeholder="Enter your full name"
-                  className="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                 />
               </div>
 
@@ -312,7 +312,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                 />
               </div>
 
@@ -324,7 +324,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
                   id="contact-topic"
                   value={contactTopic}
                   onChange={(e) => setContactTopic(e.target.value)}
-                  className="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full min-h-[44px] px-3.5 py-2 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                 >
                   <option value="Calculator Query / Feedback">Calculator Query / Feedback</option>
                   <option value="EPF & Tax Guide Suggestion">EPF &amp; Tax Guide Suggestion</option>
@@ -344,20 +344,20 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
                   placeholder="Describe your question, feedback, or partnership inquiry..."
-                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-700"
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors"
               >
                 <Send className="w-4 h-4" />
                 <span>Send Message via Email</span>
               </button>
 
               {submittedNotice && (
-                <p className="text-xs sm:text-sm text-teal-800 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
+                <p className="text-xs sm:text-sm text-violet-800 bg-violet-50 border border-violet-200 rounded-lg p-3">
                   Your default email app has been opened to send your inquiry to{' '}
                   <strong>sumitroy2110@gmail.com</strong>. If it did not open automatically, please email us
                   directly at{' '}
@@ -382,7 +382,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 space-y-6">
           <header className="space-y-2.5 border-b border-slate-200 pb-5">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-              <span className="text-teal-700 font-semibold">Legal &amp; Financial Notice</span>
+              <span className="text-violet-700 font-semibold">Legal &amp; Financial Notice</span>
               <span aria-hidden="true">·</span>
               <span>Last Updated: {LAST_UPDATED_LABEL}</span>
             </div>
@@ -397,7 +397,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
 
           <section className="space-y-2.5">
             <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-teal-700 shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-violet-700 shrink-0" />
               <span>1. Informational &amp; Educational Purpose Only</span>
             </h2>
             <p className="text-slate-700 text-[15px] leading-relaxed">
@@ -425,7 +425,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             </p>
           </section>
 
-          <section className="space-y-2.5 bg-emerald-50/50 border border-emerald-200 rounded-xl p-5">
+          <section className="space-y-2.5 bg-violet-50/70 border border-violet-200 rounded-xl p-5">
             <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900">
               3. Advertising, Google AdSense &amp; Monetization Disclosure
             </h2>
@@ -458,7 +458,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
           <section className="space-y-2 pt-2 border-t border-slate-200 text-sm text-slate-600">
             <p>
               Questions regarding this Disclaimer may be directed to{' '}
-              <a href="mailto:sumitroy2110@gmail.com" className="text-blue-700 hover:underline font-medium">
+              <a href="mailto:sumitroy2110@gmail.com" className="text-violet-700 hover:underline font-medium">
                 sumitroy2110@gmail.com
               </a>
               .
@@ -477,7 +477,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 space-y-6">
           <header className="space-y-2.5 border-b border-slate-200 pb-5">
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-              <span className="text-teal-700 font-semibold">Privacy &amp; Cookie Policy</span>
+              <span className="text-violet-700 font-semibold">Privacy &amp; Cookie Policy</span>
               <span aria-hidden="true">·</span>
               <span>Google AdSense Compliant</span>
               <span aria-hidden="true">·</span>
@@ -494,9 +494,9 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             </p>
           </header>
 
-          <section className="space-y-2.5 bg-emerald-50/50 border border-emerald-200 rounded-xl p-5">
+          <section className="space-y-2.5 bg-violet-50/70 border border-violet-200 rounded-xl p-5">
             <h2 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
-              <Lock className="w-4 h-4 text-teal-700 shrink-0" />
+              <Lock className="w-4 h-4 text-violet-700 shrink-0" />
               <span>1. Calculator Inputs Are Processed Locally (Never Stored)</span>
             </h2>
             <p className="text-slate-700 text-[15px] leading-relaxed">
@@ -542,7 +542,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
                   href="https://www.google.com/settings/ads"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 hover:underline font-medium"
+                  className="text-violet-700 hover:underline font-medium"
                 >
                   Google Ads Settings (google.com/settings/ads)
                 </a>{' '}
@@ -551,7 +551,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
                   href="https://www.aboutads.info/choices/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-700 hover:underline font-medium"
+                  className="text-violet-700 hover:underline font-medium"
                 >
                   aboutads.info/choices
                 </a>
@@ -571,7 +571,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             </h2>
             <p className="text-slate-700 text-[15px] leading-relaxed">
               If you contact us directly via email at{' '}
-              <a href="mailto:sumitroy2110@gmail.com" className="text-blue-700 hover:underline">
+              <a href="mailto:sumitroy2110@gmail.com" className="text-violet-700 hover:underline">
                 sumitroy2110@gmail.com
               </a>
               , we will receive your name, email address, and message contents solely to respond to your inquiry. We
@@ -595,7 +595,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             <p>
               <strong>Consent &amp; Updates:</strong> By using calctax.in, you agree to this Privacy Policy. For
               privacy questions, write to{' '}
-              <a href="mailto:sumitroy2110@gmail.com" className="text-blue-700 hover:underline font-medium">
+              <a href="mailto:sumitroy2110@gmail.com" className="text-violet-700 hover:underline font-medium">
                 sumitroy2110@gmail.com
               </a>
               .
@@ -613,7 +613,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
       <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 space-y-6">
         <header className="space-y-2.5 border-b border-slate-200 pb-5">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-            <span className="text-teal-700 font-semibold">Terms of Service</span>
+            <span className="text-violet-700 font-semibold">Terms of Service</span>
             <span aria-hidden="true">·</span>
             <span>calctax.in</span>
             <span aria-hidden="true">·</span>
@@ -628,7 +628,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             <button
               type="button"
               onClick={() => onNavigate('/privacy-policy')}
-              className="text-teal-700 font-semibold hover:underline"
+              className="text-violet-700 font-semibold hover:underline"
             >
               Privacy Policy
             </button>{' '}
@@ -636,7 +636,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
             <button
               type="button"
               onClick={() => onNavigate('/disclaimer')}
-              className="text-teal-700 font-semibold hover:underline"
+              className="text-violet-700 font-semibold hover:underline"
             >
               Disclaimer
             </button>
@@ -646,7 +646,7 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
 
         <section className="space-y-2.5">
           <h2 className="font-display text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
-            <Scale className="w-5 h-5 text-teal-700 shrink-0" />
+            <Scale className="w-5 h-5 text-violet-700 shrink-0" />
             <span>1. Permitted Use &amp; License</span>
           </h2>
           <p className="text-slate-700 text-[15px] leading-relaxed">
@@ -723,14 +723,14 @@ export const LegalAndInfoPages: React.FC<LegalAndInfoPagesProps> = ({ path, onNa
         <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
           <p>
             Questions? Contact{' '}
-            <a href="mailto:sumitroy2110@gmail.com" className="text-blue-700 hover:underline font-medium">
+            <a href="mailto:sumitroy2110@gmail.com" className="text-violet-700 hover:underline font-medium">
               sumitroy2110@gmail.com
             </a>
           </p>
           <button
             type="button"
             onClick={() => onNavigate('/guides')}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700 hover:underline"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Read EPF Withdrawal Guide</span>
