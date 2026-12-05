@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => go(e, '/tds-calculator', 'tds', 'salary')}
                   className="hover:text-white transition-colors"
                 >
-                  TDS Calculator
+                  TDS Calculator New Tax Regime India 2027
                 </a>
               </li>
               <li>

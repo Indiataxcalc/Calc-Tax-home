@@ -19,7 +19,7 @@ const CALCULATOR_MENU_LINKS: Array<{
 }> = [
   {
     path: '/tds-calculator',
-    label: 'TDS Calculator (All Sections)',
+    label: 'TDS Calculator New Tax Regime India 2027',
     sublabel: 'Salary (192), FD (194A) & Rent (194I/194IB)',
     tool: 'tds',
     sub: 'salary',
