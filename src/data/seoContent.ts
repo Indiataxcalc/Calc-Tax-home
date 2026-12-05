@@ -119,7 +119,7 @@ export interface ClusterArticle {
 export const CLUSTER_ARTICLES: ClusterArticle[] = [
   {
     slug: '/tds-calculator',
-    title: 'TDS Calculator India (All Sections Hub)',
+    title: 'TDS Calculator New Tax Regime India 2027',
     targetKeyword: 'tds calculator',
     category: 'Main Tool',
     summary:

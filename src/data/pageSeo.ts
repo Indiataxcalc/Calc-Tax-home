@@ -43,12 +43,12 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   },
   '/tds-calculator': {
     path: '/tds-calculator',
-    breadcrumbLabel: 'TDS Calculator',
-    title: 'TDS Calculator India (Sec 192, 194A, 194I/194IB) – FY 2026-27 | calctax.in',
+    breadcrumbLabel: 'TDS Calculator New Tax Regime India 2027',
+    title: 'TDS Calculator New Tax Regime India 2027 | FY 2026-27 Salary TDS',
     description:
-      'Demo SEO: Free all-in-one Indian TDS Calculator for Salary, Fixed Deposit Interest, and Rent deductions with FY 2026-27 thresholds and instant PDF export.',
+      'Calculate monthly salary TDS under the new tax regime for FY 2026-27 (AY 2027-28). Free estimate with slab rates, rebate, and worked example.',
     keywords:
-      'tds calculator india, section 192 tds, section 194a fd tds, section 194ib rent tds, fy 2026-27 tds',
+      'tds calculator new tax regime india 2027, fy 2026-27 salary tds, section 392 tds, new tax regime slabs 2026-27, form 130',
     ogType: 'website',
     schemaType: 'WebApplication',
   },
