@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary TDS Calculator India 2027: Monthly TDS for FY 2026-27 | CalcTax.in</title>
+  <meta name="description" content="Calculate your monthly Salary TDS for FY 2026-27 (AY 2027-28) under the Income-tax Act, 2025 (Section 392). Free TDS, HRA & EPF calculators on CalcTax.in." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Salary TDS Calculator India 2027",
+    "url": "https://calctax.in/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "author": {
+      "@type": "Person",
+      "name": "Sumit Roy"
+    }
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-emerald-600 to-blue-700 flex items-center justify-center text-white font-bold text-lg shadow-sm">C</div>
+      <span class="text-xl font-extrabold tracking-tight text-slate-900">Calc<span class="text-emerald-600">Tax</span><span class="text-blue-700 text-sm font-semibold">.in</span></span>
+    </a>
+    <nav class="flex items-center gap-4 sm:gap-6 text-sm font-medium text-slate-700">
+      <a href="index.html" class="hover:text-emerald-600 transition">Home</a>
+      <div class="relative group">
+        <button class="flex items-center gap-1 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-lg hover:bg-emerald-100 transition font-semibold">
+          <span>Other Tools</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="absolute right-0 mt-1 w-56 bg-white border border-slate-200 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 py-2 z-50">
+          <a href="index.html#tds-tool" onclick="if(window.switchTab) switchTab('tds')" class="block px-4 py-2 hover:bg-slate-50 text-slate-700">Salary TDS Calculator 2027</a>
+          <a href="index.html#hra-tool" onclick="if(window.switchTab) switchTab('hra')" class="block px-4 py-2 hover:bg-slate-50 text-slate-700">HRA Exemption Calculator</a>
+          <a href="index.html#epf-tool" onclick="if(window.switchTab) switchTab('epf')" class="block px-4 py-2 hover:bg-slate-50 text-slate-700">EPF Interest Calculator</a>
+        </div>
+      </div>
+      <a href="contact.html" class="hidden sm:inline hover:text-emerald-600 transition">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8">
+  <!-- Above the Fold: 3-in-1 Calculator Widget -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <!-- Tool Tabs -->
+    <div class="grid grid-cols-3 border-b border-slate-200 bg-slate-100/70 text-xs sm:text-sm font-semibold">
+      <button id="tab-tds" onclick="switchTab('tds')" class="py-3.5 px-2 text-center bg-white text-emerald-700 border-b-2 border-emerald-600 transition">Salary TDS 2027</button>
+      <button id="tab-hra" onclick="switchTab('hra')" class="py-3.5 px-2 text-center text-slate-600 hover:text-slate-900 transition">HRA Exemption</button>
+      <button id="tab-epf" onclick="switchTab('epf')" class="py-3.5 px-2 text-center text-slate-600 hover:text-slate-900 transition">EPF Interest (8.25%)</button>
+    </div>
+
+    <!-- 1. Salary TDS Calculator India 2027 -->
+    <div id="panel-tds" class="p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">Salary TDS Calculator India 2027</h2>
+        <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium">FY 2026-27 (Sec 392)</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tax Regime</label>
+            <select id="tds-regime" onchange="calcTDS()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+              <option value="new">New Regime (Default - ₹75k Std Ded)</option>
+              <option value="old">Old Regime (₹50k Std Ded + Exemptions)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Gross Annual Salary (₹)</label>
+            <input type="number" id="tds-salary" value="1450000" min="0" oninput="calcTDS()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+          <div id="old-exemptions-wrap" class="hidden">
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Eligible Exemptions (80C, 80D, HRA etc.) (₹)</label>
+            <input type="number" id="tds-exemptions" value="150000" min="0" oninput="calcTDS()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Remaining Months in FY</label>
+            <input type="number" id="tds-months" value="12" min="1" max="12" oninput="calcTDS()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between"><span class="text-slate-600">Net Taxable Income:</span><span id="res-taxable" class="font-semibold text-slate-900">₹0</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">Annual Slab Tax (after 87A):</span><span id="res-slab-tax" class="font-semibold text-slate-900">₹0</span></div>
+            <div class="flex justify-between"><span class="text-slate-600">4% Health &amp; Edu Cess:</span><span id="res-cess" class="font-semibold text-slate-900">₹0</span></div>
+            <div class="flex justify-between border-t border-slate-200 pt-2"><span class="text-slate-700 font-semibold">Total Annual Tax:</span><span id="res-total-tax" class="font-bold text-slate-900">₹0</span></div>
+          </div>
+          <div class="mt-4 bg-emerald-600 text-white rounded-xl p-4 text-center">
+            <div class="text-xs uppercase tracking-wider opacity-90">Estimated Monthly TDS</div>
+            <div id="res-monthly-tds" class="text-2xl sm:text-3xl font-extrabold mt-0.5">₹0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. HRA Exemption Calculator -->
+    <div id="panel-hra" class="p-5 sm:p-6 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">HRA Exemption Calculator</h2>
+        <span class="text-xs bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-full font-medium">Old Regime</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Basic Salary + DA (Annual ₹)</label>
+            <input type="number" id="hra-basic" value="600000" min="0" oninput="calcHRA()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">HRA Received (Annual ₹)</label>
+            <input type="number" id="hra-received" value="240000" min="0" oninput="calcHRA()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Total Rent Paid (Annual ₹)</label>
+            <input type="number" id="hra-rent" value="216000" min="0" oninput="calcHRA()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">City Type</label>
+            <select id="hra-metro" onchange="calcHRA()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white">
+              <option value="0.5">Metro (Delhi, Mumbai, Kolkata, Chennai - 50%)</option>
+              <option value="0.4">Non-Metro (40%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-center items-center text-center">
+          <div class="text-xs uppercase font-semibold text-slate-500">Exempted HRA (Annual)</div>
+          <div id="res-hra-exempt" class="text-3xl font-extrabold text-blue-700 mt-1">₹0</div>
+          <div class="text-xs text-slate-500 mt-3">Taxable HRA: <span id="res-hra-taxable" class="font-semibold text-slate-800">₹0</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. EPF Interest Calculator -->
+    <div id="panel-epf" class="p-5 sm:p-6 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900">EPF Interest Calculator</h2>
+        <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full font-medium">8.25% p.a. (FY 2026-27)</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Monthly Basic + DA (₹)</label>
+            <input type="number" id="epf-basic" value="40000" min="0" oninput="calcEPF()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Employee Contribution (%)</label>
+            <input type="number" id="epf-emp" value="12" min="0" max="100" oninput="calcEPF()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Years to Project</label>
+            <input type="number" id="epf-years" value="10" min="1" max="40" oninput="calcEPF()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200 flex flex-col justify-center items-center text-center">
+          <div class="text-xs uppercase font-semibold text-slate-500">Estimated EPF Corpus</div>
+          <div id="res-epf-total" class="text-3xl font-extrabold text-emerald-700 mt-1">₹0</div>
+          <div class="text-xs text-slate-500 mt-3">Total Interest Earned: <span id="res-epf-interest" class="font-semibold text-slate-800">₹0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pillar Content: Homepage SEO Article -->
+  <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mt-8 prose prose-slate max-w-none">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Salary TDS Calculator India 2027: Monthly TDS for FY 2026-27</h1>
+    <p class="text-xs font-semibold text-emerald-700 uppercase tracking-wide mb-4">Last updated: December 2026</p>
+
+    <p class="text-slate-700 leading-relaxed mb-4">Your payslip shows a tax deduction every month, but it isn't always clear how your employer arrived at that number. A <strong>Salary TDS calculator India 2027</strong> gives you a quick estimate. Here's how the numbers work for FY 2026-27, the year you'll file in 2027.</p>
+
+    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">What changed from April 2026</h2>
+    <p class="text-slate-700 leading-relaxed mb-4">The <strong>Income-tax Act, 2025</strong> replaced the 1961 Act from 1 April 2026. Salary TDS now falls under <strong>Section 392</strong>, which replaces Section 192. The good news is that Budget 2026 kept income tax slabs unchanged, so your rates are the same as last year.</p>
+
+    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">New regime slabs for FY 2026-27</h2>
+    <div class="overflow-x-auto mb-4">
+      <table class="w-full text-left border-collapse border border-slate-200 text-sm">
+        <thead>
+          <tr class="bg-slate-100 text-slate-800">
+            <th class="p-3 border border-slate-200 font-semibold">Taxable income</th>
+            <th class="p-3 border border-slate-200 font-semibold">Rate</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          <tr><td class="p-3 border border-slate-200">Up to ₹4,00,000</td><td class="p-3 border border-slate-200">Nil</td></tr>
+          <tr><td class="p-3 border border-slate-200">₹4,00,001 to ₹8,00,000</td><td class="p-3 border border-slate-200">5%</td></tr>
+          <tr><td class="p-3 border border-slate-200">₹8,00,001 to ₹12,00,000</td><td class="p-3 border border-slate-200">10%</td></tr>
+          <tr><td class="p-3 border border-slate-200">₹12,00,001 to ₹16,00,000</td><td class="p-3 border border-slate-200">15%</td></tr>
+          <tr><td class="p-3 border border-slate-200">₹16,00,001 to ₹20,00,000</td><td class="p-3 border border-slate-200">20%</td></tr>
+          <tr><td class="p-3 border border-slate-200">₹20,00,001 to ₹24,00,000</td><td class="p-3 border border-slate-200">25%</td></tr>
+          <tr><td class="p-3 border border-slate-200">Above ₹24,00,000</td><td class="p-3 border border-slate-200">30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-slate-700 leading-relaxed mb-4">The new regime is the default. It gives a <strong>₹75,000 standard deduction</strong> and a Section 87A rebate of up to ₹60,000, so income up to ₹12 lakh is effectively tax-free. The old regime allows a ₹50,000 standard deduction and exemptions such as 80C, but its rates are higher for most incomes. Compare both before you choose.</p>
+
+    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">How monthly TDS is calculated</h2>
+    <p class="text-slate-700 leading-relaxed mb-3">Your employer estimates your full-year tax and spreads it across the remaining months:</p>
+    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm font-mono text-slate-800 space-y-1 mb-4">
+      <div>Net taxable income = gross salary &minus; standard deduction &minus; eligible exemptions</div>
+      <div>Annual tax = slab tax, minus rebate if eligible</div>
+      <div>Total payable = annual tax + 4% health and education cess</div>
+      <div>Monthly TDS = total payable &divide; months remaining</div>
+    </div>
+
+    <h3 class="text-lg font-bold text-slate-900 mt-5 mb-2">Worked example (new regime)</h3>
+    <p class="text-slate-700 leading-relaxed mb-2">Say your gross annual salary is ₹14,50,000.</p>
+    <ul class="list-disc pl-5 text-slate-700 space-y-1 mb-4 text-sm">
+      <li><strong>Net taxable income:</strong> ₹14,50,000 &minus; ₹75,000 = ₹13,75,000</li>
+      <li><strong>Slab tax:</strong> ₹20,000 (5% band) + ₹40,000 (10% band) + ₹26,250 (15% on ₹1,75,000) = ₹86,250</li>
+      <li><strong>Add 4% cess</strong> of ₹3,450, for a total of <strong>₹89,700</strong> a year</li>
+      <li><strong>Monthly TDS:</strong> ₹89,700 &divide; 12 = <strong>₹7,475</strong></li>
+    </ul>
+
+    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Why your deduction might differ</h2>
+    <p class="text-slate-700 leading-relaxed mb-2">An estimate is only as good as the information behind it. Your employer bases TDS on the declarations you submit, so a few things can change the figure:</p>
+    <ul class="list-disc pl-5 text-slate-700 space-y-1 mb-4 text-sm">
+      <li>Other income, such as interest or rent, that you haven't reported</li>
+      <li>Investment declarations submitted late</li>
+      <li>A job change mid-year, since your previous employer's deductions are included in the calculation</li>
+    </ul>
+
+    <h2 class="text-xl font-bold text-slate-900 mt-6 mb-3">Other rules to know</h2>
+    <ul class="list-disc pl-5 text-slate-700 space-y-2 mb-6 text-sm">
+      <li><strong>Annual certificate:</strong> From this tax year, your TDS certificate is <strong>Form 130</strong>. Check it against your payslips when you file.</li>
+      <li><strong>PF withdrawals:</strong> A premature EPF withdrawal of ₹50,000 or more before five years of service attracts 10% TDS under Section 392, unless you submit the required declaration.</li>
+      <li><strong>PAN:</strong> Without a valid PAN, higher deduction rates apply, so keep it linked to your employer's records.</li>
+    </ul>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900">
+      <strong>Note:</strong> This is general information, not tax advice. Your employer's payroll system and a qualified tax professional make the final call on your exact deduction.
+    </div>
+  </article>
+</main>
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 my-8">
+  <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-600 to-blue-700 text-white flex items-center justify-center font-bold text-xl shrink-0">SR</div>
+    <div>
+      <div class="flex flex-wrap items-center gap-2">
+        <h3 class="text-base font-bold text-slate-900">About the Author: Sumit Roy</h3>
+        <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-medium">Last verified: FY 2026-27</span>
+      </div>
+      <p class="text-sm text-slate-600 mt-1">Sumit Roy is an independent digital publisher and financial utility builder based in Bamangachi, Murali, North 24 Parganas, West Bengal. He researches Indian tax laws, Income-tax Act 2025 updates, and EPFO circulars to build accurate, mobile-first calculators for Indian taxpayers.</p>
+      <p class="text-xs text-slate-500 mt-1.5">Contact: <a href="mailto:sumitroy2110@gmail.com" class="text-blue-600 hover:underline">sumitroy2110@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+<footer class="bg-slate-900 text-slate-300 mt-12">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col md:flex-row justify-between gap-6 border-b border-slate-800 pb-8">
+      <div>
+        <span class="text-xl font-extrabold text-white">Calc<span class="text-emerald-400">Tax</span>.in</span>
+        <p class="text-xs text-slate-400 mt-2 max-w-sm">Fast, accurate, mobile-friendly Indian tax &amp; salary calculators updated for FY 2026-27 (AY 2027-28).</p>
+        <p class="text-xs text-slate-400 mt-1">Bamangachi, Murali, North 24 Parganas, West Bengal</p>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <a href="about.html" class="hover:text-white transition">About Us</a>
+        <a href="disclaimer.html" class="hover:text-white transition">Disclaimer</a>
+        <a href="contact.html" class="hover:text-white transition">Contact Us</a>
+        <a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-white transition">Terms &amp; Conditions</a>
+      </div>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <p>&copy; 2026 calctax.in. All rights reserved. Managed by Sumit Roy.</p>
+      <p>Updated for FY 2026-27 as per Income-tax Act, 2025</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function formatINR(num) {
+  return '₹' + Math.round(num).toLocaleString('en-IN');
+}
+
+function switchTab(tab) {
+  ['tds', 'hra', 'epf'].forEach(t => {
+    document.getElementById('panel-' + t).classList.add('hidden');
+    const btn = document.getElementById('tab-' + t);
+    btn.classList.remove('bg-white', 'text-emerald-700', 'border-b-2', 'border-emerald-600');
+    btn.classList.add('text-slate-600');
+  });
+  document.getElementById('panel-' + tab).classList.remove('hidden');
+  const active = document.getElementById('tab-' + tab);
+  active.classList.add('bg-white', 'text-emerald-700', 'border-b-2', 'border-emerald-600');
+  active.classList.remove('text-slate-600');
+}
+
+function calcTDS() {
+  const regime = document.getElementById('tds-regime').value;
+  const salary = Math.max(0, parseFloat(document.getElementById('tds-salary').value) || 0);
+  const months = Math.min(12, Math.max(1, parseInt(document.getElementById('tds-months').value) || 12));
+  const exWrap = document.getElementById('old-exemptions-wrap');
+
+  let taxable = 0;
+  let slabTax = 0;
+
+  if (regime === 'new') {
+    exWrap.classList.add('hidden');
+    taxable = Math.max(0, salary - 75000);
+    if (taxable > 400000) slabTax += Math.min(taxable - 400000, 400000) * 0.05;
+    if (taxable > 800000) slabTax += Math.min(taxable - 800000, 400000) * 0.10;
+    if (taxable > 1200000) slabTax += Math.min(taxable - 1200000, 400000) * 0.15;
+    if (taxable > 1600000) slabTax += Math.min(taxable - 1600000, 400000) * 0.20;
+    if (taxable > 2000000) slabTax += Math.min(taxable - 2000000, 400000) * 0.25;
+    if (taxable > 2400000) slabTax += (taxable - 2400000) * 0.30;
+    if (taxable <= 1200000) slabTax = 0; // Section 87A rebate up to 60k
+  } else {
+    exWrap.classList.remove('hidden');
+    const exemptions = Math.max(0, parseFloat(document.getElementById('tds-exemptions').value) || 0);
+    taxable = Math.max(0, salary - 50000 - exemptions);
+    if (taxable > 250000) slabTax += Math.min(taxable - 250000, 250000) * 0.05;
+    if (taxable > 500000) slabTax += Math.min(taxable - 500000, 500000) * 0.20;
+    if (taxable > 1000000) slabTax += (taxable - 1000000) * 0.30;
+    if (taxable <= 500000) slabTax = 0; // Section 87A rebate
+  }
+
+  const cess = slabTax * 0.04;
+  const totalTax = slabTax + cess;
+  const monthlyTds = totalTax / months;
+
+  document.getElementById('res-taxable').innerText = formatINR(taxable);
+  document.getElementById('res-slab-tax').innerText = formatINR(slabTax);
+  document.getElementById('res-cess').innerText = formatINR(cess);
+  document.getElementById('res-total-tax').innerText = formatINR(totalTax);
+  document.getElementById('res-monthly-tds').innerText = formatINR(monthlyTds);
+}
+
+function calcHRA() {
+  const basic = Math.max(0, parseFloat(document.getElementById('hra-basic').value) || 0);
+  const hraRec = Math.max(0, parseFloat(document.getElementById('hra-received').value) || 0);
+  const rent = Math.max(0, parseFloat(document.getElementById('hra-rent').value) || 0);
+  const metroPct = parseFloat(document.getElementById('hra-metro').value) || 0.5;
+
+  const cond1 = hraRec;
+  const cond2 = basic * metroPct;
+  const cond3 = Math.max(0, rent - (basic * 0.10));
+
+  const exempt = Math.min(cond1, cond2, cond3);
+  const taxable = Math.max(0, hraRec - exempt);
+
+  document.getElementById('res-hra-exempt').innerText = formatINR(exempt);
+  document.getElementById('res-hra-taxable').innerText = formatINR(taxable);
+}
+
+function calcEPF() {
+  const basic = Math.max(0, parseFloat(document.getElementById('epf-basic').value) || 0);
+  const empPct = Math.max(0, parseFloat(document.getElementById('epf-emp').value) || 12);
+  const years = Math.min(40, Math.max(1, parseInt(document.getElementById('epf-years').value) || 10));
+
+  const monthlyEmp = basic * (empPct / 100);
+  const monthlyEmpr = basic * 0.0367; // 3.67% to EPF
+  const monthlyTotal = monthlyEmp + monthlyEmpr;
+  const rate = 0.0825;
+
+  let balance = 0;
+  let totalInvested = 0;
+  for (let y = 0; y < years; y++) {
+    balance = (balance + monthlyTotal * 12) * (1 + rate);
+    totalInvested += monthlyTotal * 12;
+  }
+
+  document.getElementById('res-epf-total').innerText = formatINR(balance);
+  document.getElementById('res-epf-interest').innerText = formatINR(balance - totalInvested);
+}
+
+window.onload = function() {
+  calcTDS();
+  calcHRA();
+  calcEPF();
+};
+</script>
+</body>
+</html>
