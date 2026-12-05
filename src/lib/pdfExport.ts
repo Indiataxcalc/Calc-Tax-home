@@ -45,11 +45,11 @@ export function downloadCalculationPdf(payload: PdfSummaryPayload): void {
   const commands: string[] = [];
 
   // Header Banner
-  commands.push('0.059 0.463 0.431 rg'); // #0F766E teal fill
+  commands.push('0.427 0.157 0.851 rg'); // #6D28D9 violet fill
   commands.push('40 740 515 56 re f');
 
   commands.push('1 1 1 rg');
-  commands.push('BT /F2 18 Tf 56 770 Td (Tax Calculator - calctax.in) Tj ET');
+  commands.push('BT /F2 18 Tf 56 770 Td (CalcTax.in - Indian Tax Calculator) Tj ET');
   commands.push('BT /F1 10 Tf 56 752 Td (Last verified for FY 2026-27 / AY 2027-28) Tj ET');
 
   // Document Title
@@ -69,7 +69,7 @@ export function downloadCalculationPdf(payload: PdfSummaryPayload): void {
     if (y < 140) break;
 
     if (row.bold) {
-      commands.push('0.941 0.992 0.976 rg'); // light emerald tint
+      commands.push('0.961 0.953 1.000 rg'); // #F5F3FF light violet tint
       commands.push(`44 ${y - 6} 507 22 re f`);
     }
 
