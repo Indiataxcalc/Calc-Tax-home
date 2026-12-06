@@ -40,7 +40,7 @@ const CALCULATOR_MENU_LINKS: Array<{
   },
   {
     path: '/tds-on-rent-calculator',
-    label: 'TDS on Rent Calculator',
+    label: 'Rent Tax Calculator India 2027',
     sublabel: 'Section 194IB (2%) & 194I (10%)',
     tool: 'tds',
     sub: 'rent',

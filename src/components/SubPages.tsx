@@ -480,6 +480,250 @@ const TdsOnFdBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
   );
 };
 
+
+const RENT_TDS_FAQS = [
+  {
+    question: '1. How do I calculate rent TDS?',
+    answer:
+      'Multiply the rent paid in the year by the applicable rate, but only for payments above the monthly threshold. For individuals, the rate is 2% on rent above ₹50,000 per month.',
+  },
+  {
+    question: '2. How do I use the rent tax calculator?',
+    answer:
+      'Enter your monthly rent, salary details, and property type. The tool shows TDS on rent, taxable rental income, and your HRA exemption. Then compare the results with your tax plan.',
+  },
+  {
+    question: '3. Can I get HRA if I pay rent to my parents?',
+    answer:
+      "Yes, if the rent is genuine. Keep a written rent agreement, proof of payment such as bank transfers, and your parents' PAN if the rent exceeds ₹1 lakh per year.",
+  },
+  {
+    question: '4. Is HRA available under the new tax regime?',
+    answer:
+      'No. The HRA exemption is not available under the new regime. You can still claim rent-related deductions only under the old regime.',
+  },
+  {
+    question: '5. How do I pay TDS on rent?',
+    answer:
+      'Deduct the TDS when you pay rent, deposit it with the government using the prescribed challan, and file the quarterly TDS return. Give the landlord Form 16C or the new equivalent.',
+  },
+  {
+    question: '6. What happens if I forget to deduct rent TDS?',
+    answer:
+      'You may have to pay the tax, interest, and penalties. The payment may also be disallowed as a deduction in your return.',
+  },
+  {
+    question: '7. Is rental income taxed if the property is empty for a few months?',
+    answer:
+      'Tax applies on the expected annual rent for the year. If the property is vacant, the rent may be treated as nil, but you must keep records to support this.',
+  },
+];
+
+const RentTaxBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const nav = (e: React.MouseEvent, path: string, tool?: CalculatorTab, sub?: TdsSubTab) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate(path, tool, sub);
+  };
+  const linkCls = 'text-violet-700 font-medium hover:underline underline-offset-2';
+
+  return (
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-8">
+      <div className="bg-white border border-violet-200/80 rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(109,40,217,0.05)]">
+        <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-violet-100 bg-gradient-to-r from-violet-50/80 via-white to-violet-50/40">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 mb-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Rent Tax &amp; HRA Guide</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-violet-700 font-semibold">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Last updated: December 2026</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>FY 2026-27 (AY 2027-28)</span>
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
+            Rent Tax Calculator India 2027: TDS, Rental Income &amp; HRA
+          </h2>
+        </div>
+
+        <div className="px-6 sm:px-8 py-6 space-y-6 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+          <figure className="overflow-hidden rounded-xl border border-violet-200/80 bg-violet-50/40">
+            <img
+              src="/assets/rent-tax-calculator-2027.webp"
+              alt="Rent Tax Calculator India 2027 – TDS on Rent, Rental Income & HRA for FY 2026-27"
+              width={1200}
+              height={670}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto object-cover block"
+            />
+          </figure>
+
+          <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
+            A Rent Tax Calculator India 2027 helps you work out three things: how much tax to deduct when you pay rent,
+            how much tax you owe on rent you receive, and how much{' '}
+            <a href="/hra-exemption-calculator" onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')} className={linkCls}>
+              HRA
+            </a>{' '}
+            you can claim. This guide explains each one in simple words for FY 2026-27 (AY 2027-28).
+          </p>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">TDS on Rent: Who Must Deduct It?</h3>
+            <p>
+              If you pay rent above ₹50,000 per month for a business property, the tenant must deduct TDS. Individuals
+              and HUFs who are not required to get their accounts audited are covered by a separate rule. They must
+              deduct 2% TDS on rent above ₹50,000 per month.
+            </p>
+            <p>The rates are:</p>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+              <li>2% for plant, machinery, and equipment</li>
+              <li>10% for land, building, and furniture (business use)</li>
+              <li>2% for individuals and HUFs (non-audit) on residential rent above ₹50,000 per month</li>
+            </ul>
+            <p>
+              Since 1 April 2026, these rules fall under the Income-tax Act, 2025. The old section numbers 194-I and
+              194-IB are no longer the reference. Confirm the new section numbers before filing, or check our{' '}
+              <a href="/tds-rates-2026-27" onClick={(e) => nav(e, '/tds-rates-2026-27')} className={linkCls}>
+                FY 2026-27 TDS Rates Chart
+              </a>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">Tax on Rental Income (For Landlords)</h3>
+            <p>
+              Rent you receive from a house is taxed under &ldquo;Income from House Property.&rdquo; The calculation
+              works like this:
+            </p>
+            <ol className="list-decimal pl-5 space-y-1.5 text-sm sm:text-[15px] bg-slate-50/80 border border-slate-200/80 rounded-xl py-4 pr-4">
+              <li>Start with the annual rent you received.</li>
+              <li>Subtract municipal taxes you actually paid during the year.</li>
+              <li>Take 30% of the balance as a standard deduction.</li>
+              <li>
+                Add the result to your other income (such as{' '}
+                <a href="/tds-calculator" onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')} className={linkCls}>
+                  salary
+                </a>{' '}
+                or{' '}
+                <a href="/tds-on-fd-calculator" onClick={(e) => nav(e, '/tds-on-fd-calculator', 'tds', 'fd')} className={linkCls}>
+                  FD interest
+                </a>
+                ) and pay tax at your slab rate.
+              </li>
+            </ol>
+            <p>Home loan interest can also be deducted, subject to limits, if the property is let out.</p>
+          </section>
+
+          <section className="space-y-2.5">
+            <h3 className="font-display text-xl font-bold text-slate-900">HRA Exemption (For Tenants)</h3>
+            <p>
+              <a href="/hra-exemption-calculator" onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')} className={linkCls}>
+                HRA
+              </a>{' '}
+              is available only under the old tax regime. The exemption is the lowest of these three amounts:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+              <li>Actual HRA received</li>
+              <li>50% of salary (basic plus DA) for metro cities, or 40% for non-metro cities</li>
+              <li>Actual rent paid minus 10% of salary</li>
+            </ul>
+            <p>
+              Metro cities for this purpose are Delhi, Mumbai, Kolkata, and Chennai, along with other notified metros.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">Worked Example</h3>
+            <p>
+              Suppose you pay ₹20,000 rent per month in Mumbai and your basic salary is ₹40,000 per month. Your HRA
+              received is ₹18,000 per month.
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px] bg-violet-50/75 border border-violet-200 rounded-xl py-4 pr-4">
+              <li>
+                <strong>Actual HRA:</strong> <span className="font-mono font-semibold text-slate-900 tabular-nums">₹18,000</span>
+              </li>
+              <li>
+                <strong>50% of salary:</strong> <span className="font-mono font-semibold text-slate-900 tabular-nums">₹20,000</span>
+              </li>
+              <li>
+                <strong>Rent paid minus 10% of salary:</strong> ₹20,000 − ₹4,000 ={' '}
+                <span className="font-mono font-semibold text-violet-800 tabular-nums">₹16,000</span>
+              </li>
+            </ul>
+            <p>
+              The lowest value is ₹16,000, so ₹16,000 per month is exempt. Verify your own figures with our{' '}
+              <a href="/hra-exemption-calculator" onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')} className={linkCls}>
+                HRA Exemption Calculator
+              </a>
+              .
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-1">
+            <h3 className="font-display text-xl font-bold text-slate-900">Frequently Asked Questions</h3>
+            <div className="border border-violet-200/80 rounded-xl divide-y divide-violet-100">
+              {RENT_TDS_FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-4 hover:bg-violet-50/50 transition-colors"
+                    >
+                      <span className="font-display text-sm sm:text-base font-semibold text-slate-900">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-violet-700' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 sm:px-5 pb-4 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <div className="bg-violet-50/70 border border-violet-200 rounded-xl p-4 flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <Info className="w-4 h-4 text-violet-700 shrink-0 mt-0.5" />
+            <p>
+              This content is general information, not tax advice. Rules and rates are based on the Income-tax Act,
+              2025 and should be confirmed with official sources or a qualified tax professional before filing.
+            </p>
+          </div>
+
+          <div className="pt-2 border-t border-violet-100">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+              Related Calculators &amp; Tax Guides
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <a href="/tds-calculator" onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Calculator New Tax Regime 2027</a>
+              <a href="/tds-on-fd-calculator" onClick={(e) => nav(e, '/tds-on-fd-calculator', 'tds', 'fd')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS on FD Interest 2027</a>
+              <a href="/hra-exemption-calculator" onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">HRA Exemption Calculator</a>
+              <a href="/epf-interest-calculator" onClick={(e) => nav(e, '/epf-interest-calculator', 'epf')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">EPF Interest Calculator</a>
+              <a href="/tds-rates-2026-27" onClick={(e) => nav(e, '/tds-rates-2026-27')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Rates Chart FY 2026-27</a>
+              <a href="/pf-withdrawal-guide" onClick={(e) => nav(e, '/pf-withdrawal-guide')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">PF Withdrawal Guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 export const SubPages: React.FC<SubPagesProps> = ({
   path,
   activeTab,
@@ -522,6 +766,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
 
         {matchedCluster.slug === '/tds-calculator' ? (
           <TdsNewRegimeBlogArticle onNavigate={onNavigate} />
+        ) : matchedCluster.slug === '/tds-on-rent-calculator' ? (
+          <RentTaxBlogArticle onNavigate={onNavigate} />
         ) : matchedCluster.slug === '/tds-on-fd-calculator' ? (
           <TdsOnFdBlogArticle onNavigate={onNavigate} />
         ) : matchedCluster.slug === '/pf-withdrawal-guide' ? (

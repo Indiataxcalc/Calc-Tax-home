@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => go(e, '/tds-on-rent-calculator', 'tds', 'rent')}
                   className="hover:text-white transition-colors"
                 >
-                  TDS on Rent Calculator
+                  Rent Tax Calculator India 2027
                 </a>
               </li>
               <li>
