@@ -167,11 +167,11 @@ export const CLUSTER_ARTICLES: ClusterArticle[] = [
   },
   {
     slug: '/tds-on-rent-calculator',
-    title: 'TDS on Rent Calculator (Sec 194IB & 194I)',
-    targetKeyword: 'tds on rent calculator',
+    title: 'Rent Tax Calculator India 2027: TDS, Rental Income & HRA',
+    targetKeyword: 'rent tax calculator india 2027',
     category: 'Property & Rent',
     summary:
-      'Compute 2% TDS under Section 194IB for residential tenants paying over ₹50,000/month or 10% under Section 194I for commercial leases.',
+      'Work out TDS on rent (2% / 10%), tax on rental income, and HRA exemption for FY 2026-27 (AY 2027-28) under the Income-tax Act, 2025.',
     readTime: 'Sub Tool',
     linkedTool: 'tds',
     tdsSubTab: 'rent',
@@ -193,11 +193,11 @@ export const CLUSTER_ARTICLES: ClusterArticle[] = [
   },
   {
     slug: '/tds-on-fd-calculator',
-    title: 'TDS on FD Calculator (Section 194A)',
-    targetKeyword: 'tds on fd calculator',
+    title: 'TDS on FD Interest 2027: Limit, Rate & How to Avoid It',
+    targetKeyword: 'tds on fd interest 2027',
     category: 'Banking & FD',
     summary:
-      'Check Section 194A Fixed Deposit TDS thresholds (₹50,000 General / ₹1,00,000 Senior Citizen; earlier ₹40K/₹50K) and Form 15G/15H rules.',
+      'Know the TDS on FD interest limit for FY 2026-27 (₹50,000 general / ₹1,00,000 senior), 10% rate, and how to avoid TDS with Form 15G or 15H.',
     readTime: 'Sub Tool',
     linkedTool: 'tds',
     tdsSubTab: 'fd',

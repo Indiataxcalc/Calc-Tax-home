@@ -66,23 +66,24 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   },
   '/tds-on-rent-calculator': {
     path: '/tds-on-rent-calculator',
-    breadcrumbLabel: 'TDS on Rent Calculator',
-    title: 'TDS on Rent Calculator (Section 194IB 2% & 194I 10%) – FY 2026-27 | calctax.in',
+    breadcrumbLabel: 'Rent Tax Calculator India 2027',
+    title: 'Rent Tax Calculator India 2027: TDS, Rental Income & HRA',
     description:
-      'Demo SEO: Calculate TDS on monthly house or commercial rent above ₹50,000 under Section 194IB (2% via Form 26QC) and Section 194I (10%).',
+      'Calculate TDS on rent (2% / 10%), tax on rental income, and HRA exemption for FY 2026-27 (AY 2027-28). Updated for Income-tax Act, 2025 with worked example & FAQs.',
     keywords:
-      'tds on rent calculator, section 194ib calculator, form 26qc tds, section 194i rent tds',
+      'rent tax calculator india 2027, tds on rent calculator fy 2026-27, rental income tax india, hra exemption calculator, income tax act 2025 rent tds',
     ogType: 'website',
+    ogImage: `${SITE_URL}/assets/rent-tax-calculator-2027.webp`,
     schemaType: 'WebApplication',
   },
   '/tds-on-fd-calculator': {
     path: '/tds-on-fd-calculator',
-    breadcrumbLabel: 'TDS on FD Calculator',
-    title: 'TDS on FD Interest Calculator (Section 194A) – Senior & General | calctax.in',
+    breadcrumbLabel: 'TDS on FD Interest 2027',
+    title: 'TDS on FD Interest 2027: Limit, Rate & How to Avoid It (FY 2026-27)',
     description:
-      'Demo SEO: Check bank and post office FD interest TDS under Section 194A for FY 2026-27 (₹50,000 general / ₹1,00,000 senior citizen threshold) and Form 15G/15H rules.',
+      'Know the TDS on FD interest limit for FY 2026-27, the 10% rate, senior citizen limit, and how to avoid TDS with Form 15G or 15H. Simple guide with examples.',
     keywords:
-      'tds on fd calculator, section 194a interest tds, senior citizen fd tds limit, form 15g 15h fd',
+      'tds on fd interest 2027, tds on fd interest limit fy 2026-27, section 393 fd tds, form 15g 15h fd, senior citizen fd tds limit',
     ogType: 'website',
     schemaType: 'WebApplication',
   },
