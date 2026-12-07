@@ -89,12 +89,12 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   },
   '/hra-exemption-calculator': {
     path: '/hra-exemption-calculator',
-    breadcrumbLabel: 'HRA Exemption Calculator',
-    title: 'HRA Exemption Calculator (Section 10(13A)) – Metro & Non-Metro | calctax.in',
+    breadcrumbLabel: 'HRA Exemption Calculator Online',
+    title: 'HRA Exemption Calculator Online (FY 2026-27) – Income Tax Old Regime | calctax.in',
     description:
-      'Demo SEO: Calculate exact House Rent Allowance (HRA) tax exemption under Section 10(13A) with the 3-part Income Tax rule for Metro (50%) and Non-Metro (40%) cities.',
+      'Easy income tax HRA exemption calculator online for the old tax regime. Enter Basic Salary, DA %, HRA %, and Rent Paid to compute your exact tax-free HRA.',
     keywords:
-      'hra exemption calculator, section 10(13a) calculator, house rent allowance tax reduction, metro non metro hra',
+      'hra exemption calculator, hra exemption calculator online, hra exemption calculator income tax, hra exemption calculator old tax regime, income tax hra exemption calculator',
     ogType: 'website',
     schemaType: 'WebApplication',
   },
