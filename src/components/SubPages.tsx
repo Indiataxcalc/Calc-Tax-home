@@ -724,6 +724,206 @@ const RentTaxBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
   );
 };
 
+
+const HRA_FAQS = [
+  {
+    question: '1. How do I use this HRA exemption calculator online?',
+    answer:
+      'Select Monthly or Annual, enter your Basic Salary, type your DA % and HRA % (the rupee amounts calculate automatically, or switch to ₹ Amount if you know exact numbers), enter your Actual Rent Paid, choose Metro or Non-Metro, and click Calculate.',
+  },
+  {
+    question: '2. Is HRA exemption available under the New Tax Regime?',
+    answer:
+      'No. House Rent Allowance exemption is available only under the Old Tax Regime. Use this HRA exemption calculator old tax regime tool to see how much tax you save before choosing between the old and new regimes.',
+  },
+  {
+    question: '3. Which cities count as Metro for 50% HRA?',
+    answer:
+      'Delhi, Mumbai, Kolkata, and Chennai qualify for the 50% Basic + DA cap. All other cities—including Bengaluru, Hyderabad, Pune, and Gurugram—use the 40% non-metro cap under current income tax rules.',
+  },
+  {
+    question: '4. When do I need my landlord’s PAN for HRA?',
+    answer:
+      'If your annual rent exceeds ₹1,00,000 (₹8,333 per month), you must provide your landlord’s PAN to your employer along with rent receipts or a rent agreement.',
+  },
+  {
+    question: '5. Can I claim HRA if I pay rent to my parents?',
+    answer:
+      'Yes, provided it is a genuine tenancy with a written rent agreement, monthly bank transfers, and your parents report the rental income in their own Income Tax Return.',
+  },
+];
+
+const HraGuideBlogArticle: React.FC<BlogArticleNavProps> = ({ onNavigate }) => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const nav = (e: React.MouseEvent, path: string, tool?: CalculatorTab, sub?: TdsSubTab) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate(path, tool, sub);
+  };
+  const linkCls = 'text-violet-700 font-medium hover:underline underline-offset-2';
+
+  return (
+    <article className="max-w-4xl mx-auto px-4 sm:px-6 py-4 space-y-8">
+      <div className="bg-white border border-violet-200/80 rounded-2xl overflow-hidden shadow-[0_2px_12px_rgba(109,40,217,0.05)]">
+        <div className="px-6 sm:px-8 pt-6 pb-4 border-b border-violet-100 bg-gradient-to-r from-violet-50/80 via-white to-violet-50/40">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 mb-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold">
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Easy HRA Guide</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-violet-700 font-semibold">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Last updated: December 2026</span>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>FY 2026-27 (AY 2027-28)</span>
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
+            How to Use the HRA Exemption Calculator Online (Old Tax Regime)
+          </h2>
+        </div>
+
+        <div className="px-6 sm:px-8 py-6 space-y-6 text-slate-700 leading-relaxed text-[15px] sm:text-base">
+          <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
+            Our <strong>HRA exemption calculator</strong> makes it effortless to find how much of your House Rent
+            Allowance is tax-free. Whether you are checking your payslip or planning your{' '}
+            <a href="/tds-on-salary-calculator" onClick={(e) => nav(e, '/tds-on-salary-calculator', 'tds', 'salary')} className={linkCls}>
+              monthly salary TDS
+            </a>
+            , this <strong>income tax HRA exemption calculator</strong> automatically converts your DA % and HRA % into
+            rupee amounts so you don&apos;t have to do manual math.
+          </p>
+
+          <section className="space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              Step-by-Step: How to Use This HRA Exemption Calculator Online
+            </h3>
+            <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-[15px] bg-violet-50/60 border border-violet-200 rounded-xl py-4 pr-4">
+              <li>
+                <strong>Choose Monthly or Annual:</strong> Pick <em>Monthly</em> if you are reading your monthly
+                payslip, or <em>Annual</em> if you are reading your yearly CTC breakup.
+              </li>
+              <li>
+                <strong>Enter Your Basic Salary:</strong> Type your Basic Pay from your salary slip.
+              </li>
+              <li>
+                <strong>Enter DA % (or ₹ Amount):</strong> Just enter your Dearness Allowance percentage (e.g.,{' '}
+                <code>0%</code> or <code>50%</code> of Basic). The calculator automatically computes the DA rupee
+                amount. You can also switch to <em>₹ Amount</em> anytime.
+              </li>
+              <li>
+                <strong>Enter HRA % (or ₹ Amount):</strong> Type the HRA percentage mentioned in your offer letter
+                (usually <code>40%</code> or <code>50%</code> of Basic). The exact HRA amount appears automatically.
+              </li>
+              <li>
+                <strong>Enter Rent Paid &amp; City Type:</strong> Type your actual rent paid and select{' '}
+                <strong>Metro</strong> (Delhi, Mumbai, Kolkata, Chennai) or <strong>Non-Metro</strong>, then press{' '}
+                <strong>Calculate</strong>.
+              </li>
+            </ol>
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">
+              HRA Exemption Calculator Income Tax Formula (Old Tax Regime)
+            </h3>
+            <p>
+              If you use an <strong>HRA exemption calculator old tax regime</strong> tool, your tax-free HRA is the{' '}
+              <strong>lowest</strong> of these three amounts:
+            </p>
+            <ul className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 sm:p-5 space-y-2 text-sm sm:text-[15px]">
+              <li>
+                <strong>1. Actual HRA received</strong> from your employer
+              </li>
+              <li>
+                <strong>2. Salary Cap:</strong> 50% of (Basic + DA) for Metro cities, or 40% for Non-Metro cities
+              </li>
+              <li>
+                <strong>3. Excess Rent Paid:</strong> Actual rent paid minus 10% of (Basic + DA)
+              </li>
+            </ul>
+            <p>
+              Remember that this <strong>HRA exemption calculator income tax</strong> benefit applies only when you opt
+              for the Old Tax Regime. Under the{' '}
+              <a href="/tds-calculator" onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')} className={linkCls}>
+                New Tax Regime
+              </a>
+              , HRA exemption is not available, though you get lower slab rates and a ₹75,000 standard deduction.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h3 className="font-display text-xl font-bold text-slate-900">Quick Example</h3>
+            <p>
+              Suppose your monthly Basic Salary is ₹55,000, DA is 0%, HRA is 40% (₹22,000), and you pay ₹20,000 rent in
+              Mumbai (Metro):
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
+              <li>Actual HRA received: ₹22,000/month</li>
+              <li>50% of Basic + DA: ₹27,500/month</li>
+              <li>Rent paid − 10% of Basic: ₹20,000 − ₹5,500 = <strong>₹14,500/month</strong></li>
+            </ul>
+            <p>
+              The lowest of the three is <strong>₹14,500/month</strong> (₹1,74,000/year), which is completely exempt
+              from income tax. If your monthly rent exceeds ₹50,000, also check our{' '}
+              <a href="/tds-on-rent-calculator" onClick={(e) => nav(e, '/tds-on-rent-calculator', 'tds', 'rent')} className={linkCls}>
+                Rent Tax Calculator India 2027
+              </a>{' '}
+              to verify 2% rent TDS compliance.
+            </p>
+          </section>
+
+          <section className="space-y-3 pt-1">
+            <h3 className="font-display text-xl font-bold text-slate-900">Frequently Asked Questions</h3>
+            <div className="border border-violet-200/80 rounded-xl divide-y divide-violet-100">
+              {HRA_FAQS.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-4 sm:px-5 py-3.5 text-left flex items-center justify-between gap-4 hover:bg-violet-50/50 transition-colors"
+                    >
+                      <span className="font-display text-sm sm:text-base font-semibold text-slate-900">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180 text-violet-700' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 sm:px-5 pb-4 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          <div className="pt-2 border-t border-violet-100">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+              Related Calculators &amp; Tax Guides
+            </p>
+            <div className="flex flex-wrap gap-2 text-xs">
+              <a href="/tds-calculator" onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Calculator New Tax Regime 2027</a>
+              <a href="/tds-on-rent-calculator" onClick={(e) => nav(e, '/tds-on-rent-calculator', 'tds', 'rent')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">Rent Tax Calculator India 2027</a>
+              <a href="/tds-on-fd-calculator" onClick={(e) => nav(e, '/tds-on-fd-calculator', 'tds', 'fd')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS on FD Interest 2027</a>
+              <a href="/epf-interest-calculator" onClick={(e) => nav(e, '/epf-interest-calculator', 'epf')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">EPF Interest Calculator</a>
+              <a href="/tds-rates-2026-27" onClick={(e) => nav(e, '/tds-rates-2026-27')} className="px-3 py-1.5 rounded-lg bg-violet-50 text-violet-800 font-medium hover:bg-violet-100 transition-colors">TDS Rates Chart FY 2026-27</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 export const SubPages: React.FC<SubPagesProps> = ({
   path,
   activeTab,
@@ -770,6 +970,8 @@ export const SubPages: React.FC<SubPagesProps> = ({
           <RentTaxBlogArticle onNavigate={onNavigate} />
         ) : matchedCluster.slug === '/tds-on-fd-calculator' ? (
           <TdsOnFdBlogArticle onNavigate={onNavigate} />
+        ) : matchedCluster.slug === '/hra-exemption-calculator' ? (
+          <HraGuideBlogArticle onNavigate={onNavigate} />
         ) : matchedCluster.slug === '/pf-withdrawal-guide' ? (
           <EpfWithdrawalGuideArticle onNavigate={onNavigate} showBackButton={false} />
         ) : (

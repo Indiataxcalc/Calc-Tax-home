@@ -84,7 +84,11 @@ const DEFAULT_RENT = {
 const DEFAULT_HRA = {
   period: 'monthly' as 'monthly' | 'annual',
   basicSalary: '55000',
+  daMode: 'percent' as 'percent' | 'amount',
+  daPercent: '0',
   da: '0',
+  hraMode: 'percent' as 'percent' | 'amount',
+  hraPercent: '40',
   hraReceived: '22000',
   rentPaid: '20000',
   isMetro: true,
@@ -992,49 +996,222 @@ export const CalculatorWorkspace: React.FC<CalculatorWorkspaceProps> = ({
                       min="0"
                       value={hraDraft.basicSalary}
                       onChange={(e) => {
-                        setHraDraft({ ...hraDraft, basicSalary: e.target.value });
+                        const nextBasicStr = e.target.value;
+                        const nextBasic = parseNum(nextBasicStr);
+                        const nextDa =
+                          hraDraft.daMode === 'percent'
+                            ? String(Math.round(nextBasic * (parseNum(hraDraft.daPercent) / 100)))
+                            : hraDraft.da;
+                        const nextHra =
+                          hraDraft.hraMode === 'percent'
+                            ? String(Math.round(nextBasic * (parseNum(hraDraft.hraPercent) / 100)))
+                            : hraDraft.hraReceived;
+                        setHraDraft({
+                          ...hraDraft,
+                          basicSalary: nextBasicStr,
+                          da: nextDa,
+                          hraReceived: nextHra,
+                        });
                         if (hraResult) setHraDirty(true);
                       }}
                       className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
                     />
                   </div>
+
+                  {/* Dearness Allowance (DA) with % of Basic auto-calc */}
                   <div>
-                    <label htmlFor="hra-da" className="block text-sm font-semibold text-slate-800 mb-1.5">
-                      Dearness Allowance (DA)
-                    </label>
-                    <input
-                      id="hra-da"
-                      type="number"
-                      inputMode="decimal"
-                      min="0"
-                      value={hraDraft.da}
-                      onChange={(e) => {
-                        setHraDraft({ ...hraDraft, da: e.target.value });
-                        if (hraResult) setHraDirty(true);
-                      }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
-                    />
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <label htmlFor="hra-da" className="text-sm font-semibold text-slate-800">
+                        Dearness Allowance (DA)
+                      </label>
+                      <div className="inline-flex p-0.5 bg-slate-100 border border-slate-200 rounded-md text-[11px] font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const basic = parseNum(hraDraft.basicSalary);
+                            const pct = parseNum(hraDraft.daPercent);
+                            setHraDraft({
+                              ...hraDraft,
+                              daMode: 'percent',
+                              da: String(Math.round(basic * (pct / 100))),
+                            });
+                            if (hraResult) setHraDirty(true);
+                          }}
+                          className={`px-2 py-0.5 rounded transition-colors ${
+                            hraDraft.daMode === 'percent'
+                              ? 'bg-white text-violet-800 shadow-sm'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          % of Basic
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setHraDraft({ ...hraDraft, daMode: 'amount' });
+                            if (hraResult) setHraDirty(true);
+                          }}
+                          className={`px-2 py-0.5 rounded transition-colors ${
+                            hraDraft.daMode === 'amount'
+                              ? 'bg-white text-violet-800 shadow-sm'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          ₹ Amount
+                        </button>
+                      </div>
+                    </div>
+
+                    {hraDraft.daMode === 'percent' ? (
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="relative">
+                          <input
+                            id="hra-da"
+                            type="number"
+                            inputMode="decimal"
+                            min="0"
+                            max="300"
+                            placeholder="0"
+                            value={hraDraft.daPercent}
+                            onChange={(e) => {
+                              const pctStr = e.target.value;
+                              const basic = parseNum(hraDraft.basicSalary);
+                              const amt = Math.round(basic * (parseNum(pctStr) / 100));
+                              setHraDraft({
+                                ...hraDraft,
+                                daPercent: pctStr,
+                                da: String(amt),
+                              });
+                              if (hraResult) setHraDirty(true);
+                            }}
+                            className="w-full min-h-[44px] pl-3 pr-7 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
+                          />
+                          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500">
+                            %
+                          </span>
+                        </div>
+                        <div
+                          aria-label="Calculated DA amount"
+                          className="min-h-[44px] px-3 py-2.5 bg-violet-50/70 border border-violet-200 rounded-lg font-mono text-sm font-semibold text-violet-900 tabular-nums flex items-center justify-between"
+                        >
+                          <span className="text-[11px] font-sans font-medium text-slate-500">DA:</span>
+                          <span>{formatINR(parseNum(hraDraft.da))}</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <input
+                        id="hra-da"
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        value={hraDraft.da}
+                        onChange={(e) => {
+                          setHraDraft({ ...hraDraft, da: e.target.value });
+                          if (hraResult) setHraDirty(true);
+                        }}
+                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
+                      />
+                    )}
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* HRA Received with % of Basic auto-calc */}
                   <div>
-                    <label htmlFor="hra-received" className="block text-sm font-semibold text-slate-800 mb-1.5">
-                      HRA Received ({hraDraft.period === 'monthly' ? '₹/mo' : '₹/yr'})
-                    </label>
-                    <input
-                      id="hra-received"
-                      type="number"
-                      inputMode="decimal"
-                      min="0"
-                      value={hraDraft.hraReceived}
-                      onChange={(e) => {
-                        setHraDraft({ ...hraDraft, hraReceived: e.target.value });
-                        if (hraResult) setHraDirty(true);
-                      }}
-                      className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
-                    />
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <label htmlFor="hra-received" className="text-sm font-semibold text-slate-800">
+                        HRA Received
+                      </label>
+                      <div className="inline-flex p-0.5 bg-slate-100 border border-slate-200 rounded-md text-[11px] font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const basic = parseNum(hraDraft.basicSalary);
+                            const pct = parseNum(hraDraft.hraPercent);
+                            setHraDraft({
+                              ...hraDraft,
+                              hraMode: 'percent',
+                              hraReceived: String(Math.round(basic * (pct / 100))),
+                            });
+                            if (hraResult) setHraDirty(true);
+                          }}
+                          className={`px-2 py-0.5 rounded transition-colors ${
+                            hraDraft.hraMode === 'percent'
+                              ? 'bg-white text-violet-800 shadow-sm'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          % of Basic
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setHraDraft({ ...hraDraft, hraMode: 'amount' });
+                            if (hraResult) setHraDirty(true);
+                          }}
+                          className={`px-2 py-0.5 rounded transition-colors ${
+                            hraDraft.hraMode === 'amount'
+                              ? 'bg-white text-violet-800 shadow-sm'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                        >
+                          ₹ Amount
+                        </button>
+                      </div>
+                    </div>
+
+                    {hraDraft.hraMode === 'percent' ? (
+                      <div className="grid grid-cols-2 gap-2">
+                        <div className="relative">
+                          <input
+                            id="hra-received"
+                            type="number"
+                            inputMode="decimal"
+                            min="0"
+                            max="200"
+                            placeholder="40"
+                            value={hraDraft.hraPercent}
+                            onChange={(e) => {
+                              const pctStr = e.target.value;
+                              const basic = parseNum(hraDraft.basicSalary);
+                              const amt = Math.round(basic * (parseNum(pctStr) / 100));
+                              setHraDraft({
+                                ...hraDraft,
+                                hraPercent: pctStr,
+                                hraReceived: String(amt),
+                              });
+                              if (hraResult) setHraDirty(true);
+                            }}
+                            className="w-full min-h-[44px] pl-3 pr-7 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
+                          />
+                          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500">
+                            %
+                          </span>
+                        </div>
+                        <div
+                          aria-label="Calculated HRA amount"
+                          className="min-h-[44px] px-3 py-2.5 bg-violet-50/70 border border-violet-200 rounded-lg font-mono text-sm font-semibold text-violet-900 tabular-nums flex items-center justify-between"
+                        >
+                          <span className="text-[11px] font-sans font-medium text-slate-500">HRA:</span>
+                          <span>{formatINR(parseNum(hraDraft.hraReceived))}</span>
+                        </div>
+                      </div>
+                    ) : (
+                      <input
+                        id="hra-received"
+                        type="number"
+                        inputMode="decimal"
+                        min="0"
+                        value={hraDraft.hraReceived}
+                        onChange={(e) => {
+                          setHraDraft({ ...hraDraft, hraReceived: e.target.value });
+                          if (hraResult) setHraDirty(true);
+                        }}
+                        className="w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg font-mono text-base font-medium text-slate-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-violet-600"
+                      />
+                    )}
                   </div>
+
                   <div>
                     <label htmlFor="hra-rent" className="block text-sm font-semibold text-slate-800 mb-1.5">
                       Actual Rent Paid ({hraDraft.period === 'monthly' ? '₹/mo' : '₹/yr'})
