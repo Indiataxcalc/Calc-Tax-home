@@ -7,28 +7,28 @@ const WHATSAPP_URL = 'https://wa.me/919877457943?s=t';
 
 const INSIDE_PAGES = [
   {
-    src: '/ev-book/images/inside-1-index.jpg',
+    src: '/assets/ev-inside-1-index.jpg',
     title: '1. Index & Contents',
     subtitle: '12 Chapters + Bonuses',
     modalTitle: 'Page 3 — Full Table of Contents',
     alt: 'Book Index Page',
   },
   {
-    src: '/ev-book/images/inside-2-budget.jpg',
+    src: '/assets/ev-inside-2-budget.jpg',
     title: '2. Budget Charts',
     subtitle: '₹3.8L / ₹14.5L / ₹31L',
     modalTitle: 'Page 14 — Capex & Investment Breakdown',
     alt: 'Investment Cost Breakdown Chart',
   },
   {
-    src: '/ev-book/images/inside-3-site.jpg',
+    src: '/assets/ev-inside-3-site.jpg',
     title: '3. Site Case Studies',
     subtitle: 'Location & Footfall',
     modalTitle: 'Page 24 — Site Layout & Amenities',
     alt: 'EV Station Site Illustration',
   },
   {
-    src: '/ev-book/images/inside-4-profit.jpg',
+    src: '/assets/ev-inside-4-profit.jpg',
     title: '4. Profit & Payback',
     subtitle: '36-Month Cash Flow',
     modalTitle: 'Page 38 — Monthly Profit & Cash Flow',
@@ -249,7 +249,7 @@ export const EvBookPage: React.FC = () => {
 
           <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-[#F6F5F0]">
             <img
-              src="/ev-book/images/cover-3d.jpg"
+              src="/assets/ev-cover-3d.jpg"
               alt="How to Start an EV Charging Station Business in India eBook"
               width={900}
               height={900}
@@ -435,7 +435,7 @@ export const EvBookPage: React.FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-7 md:gap-9 items-center">
           <div className="rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-[#F6F5F0]">
             <img
-              src="/ev-book/images/cover-bundle.jpg"
+              src="/assets/ev-cover-bundle.jpg"
               alt="EV Charging Business eBook and Tablet Bundle"
               loading="lazy"
               width={900}
@@ -523,7 +523,7 @@ export const EvBookPage: React.FC = () => {
           <div className="bg-white border border-emerald-200 rounded-2xl p-5 sm:p-7 shadow-md grid grid-cols-1 md:grid-cols-[0.4fr_1fr] gap-6 items-center">
             <div className="max-w-[190px] mx-auto rounded-xl overflow-hidden border border-slate-200 shadow-md">
               <img
-                src="/ev-book/images/cover-flat.jpg"
+                src="/assets/ev-cover-flat.jpg"
                 alt="EV Charging Business in India Cover"
                 loading="lazy"
                 width={700}
@@ -686,7 +686,7 @@ export const EvBookThankYouPage: React.FC<EvBookThankYouProps> = ({ onNavigate }
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-[0.38fr_0.62fr] gap-5 items-center mb-5">
           <div className="max-w-[170px] mx-auto rounded-xl overflow-hidden border border-slate-300">
             <img
-              src="/ev-book/images/cover-3d.jpg"
+              src="/assets/ev-cover-3d.jpg"
               alt="EV Charging Business eBook"
               className="w-full h-auto block"
             />
@@ -697,7 +697,7 @@ export const EvBookThankYouPage: React.FC<EvBookThankYouProps> = ({ onNavigate }
               Complete 58-Page eBook + 7 Excel Templates
             </div>
             <a
-              href="/ev-book/files/EV_Charging_Business_in_India_eBook.pdf"
+              href="/assets/EV_Charging_Business_in_India_eBook.pdf"
               download
               className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-[#0B3334] to-[#135A5B] mb-2.5 hover:opacity-95"
             >
@@ -705,7 +705,7 @@ export const EvBookThankYouPage: React.FC<EvBookThankYouProps> = ({ onNavigate }
               <span>Download 58-Page eBook (PDF)</span>
             </a>
             <a
-              href="/ev-book/files/EV_Charging_Business_7_Working_Templates.xlsx"
+              href="/assets/EV_Charging_Business_7_Working_Templates.xlsx"
               download
               className="flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl text-sm font-extrabold text-amber-900 bg-amber-100 border border-amber-300 hover:bg-amber-200/70"
             >

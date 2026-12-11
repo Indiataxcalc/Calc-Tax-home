@@ -175,7 +175,7 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     keywords:
       'ev charging station business india ebook, ev charging business plan india, ev charger cost india, mop 2024 ev guidelines',
     ogType: 'website',
-    ogImage: `${SITE_URL}/ev-book/images/cover-3d.jpg`,
+    ogImage: `${SITE_URL}/assets/ev-cover-3d.jpg`,
     schemaType: 'WebPage',
   },
   '/ev-book/thank-you': {
