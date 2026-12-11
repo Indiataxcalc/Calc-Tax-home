@@ -129,6 +129,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   TDS vs TCS Guide
                 </a>
               </li>
+              <li>
+                <a
+                  href="/ev-book"
+                  onClick={(e) => go(e, '/ev-book')}
+                  className="hover:text-white transition-colors"
+                >
+                  EV Charging Business eBook
+                </a>
+              </li>
             </ul>
           </div>
 

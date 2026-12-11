@@ -5,6 +5,7 @@ import { CalculatorWorkspace } from './CalculatorWorkspace';
 import { CalculatorTab, TdsSubTab } from './Header';
 import { EpfWithdrawalGuideArticle } from './EpfWithdrawalGuideArticle';
 import { LegalAndInfoPages } from './LegalAndInfoPages';
+import { EvBookPage, EvBookThankYouPage } from './EvBookPage';
 
 interface SubPagesProps {
   path: string;
@@ -1034,6 +1035,14 @@ export const SubPages: React.FC<SubPagesProps> = ({
         )}
       </div>
     );
+  }
+
+  // EV Charging Station Business eBook (/ev-book and /ev-book/thank-you)
+  if (path === '/ev-book') {
+    return <EvBookPage />;
+  }
+  if (path === '/ev-book/thank-you') {
+    return <EvBookThankYouPage onNavigate={onNavigate} />;
   }
 
   // Dedicated PF Withdrawal & Tax Guide Blog Post (/guides)

@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import { ChevronDown, BookOpen, Calendar, Info } from 'lucide-react';
 import { FY2627_TDS_TABLE, ENGLISH_FAQS } from '../data/seoContent';
+import { CalculatorTab, TdsSubTab } from './Header';
+
+interface PillarSeoSectionProps {
+  onNavigate?: (path: string, tool?: CalculatorTab, tdsSubTab?: TdsSubTab) => void;
+}
 
 const NEW_REGIME_SLABS = [
   { slab: 'Up to ₹4,00,000', rate: 'Nil' },
@@ -12,8 +17,21 @@ const NEW_REGIME_SLABS = [
   { slab: 'Above ₹24,00,000', rate: '30%' },
 ];
 
-export const PillarSeoSection: React.FC = () => {
+export const PillarSeoSection: React.FC<PillarSeoSectionProps> = ({ onNavigate }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  const nav = (
+    e: React.MouseEvent,
+    path: string,
+    tool?: CalculatorTab,
+    sub?: TdsSubTab
+  ) => {
+    if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onNavigate(path, tool, sub);
+  };
+
+  const linkCls = 'text-violet-700 font-medium hover:underline underline-offset-2';
 
   return (
     <article className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
@@ -44,8 +62,16 @@ export const PillarSeoSection: React.FC = () => {
           <div className="max-w-3xl space-y-6 text-slate-700 leading-relaxed text-[15px] sm:text-base">
             <p className="text-slate-800 text-base sm:text-[17px] leading-relaxed">
               Your payslip shows a tax deduction every month, but it isn&apos;t always clear how your employer arrived
-              at that number. A <strong>Salary TDS calculator India 2027</strong> gives you a quick estimate.
-              Here&apos;s how the numbers work for FY 2026-27, the year you&apos;ll file in 2027.
+              at that number. A{' '}
+              <a
+                href="/tds-on-salary-calculator"
+                onClick={(e) => nav(e, '/tds-on-salary-calculator', 'tds', 'salary')}
+                className={linkCls}
+              >
+                Salary TDS calculator India 2027
+              </a>{' '}
+              gives you a quick estimate. Here&apos;s how the numbers work for FY 2026-27, the year you&apos;ll file in
+              2027.
             </p>
 
             <section className="space-y-2.5 pt-1">
@@ -55,7 +81,16 @@ export const PillarSeoSection: React.FC = () => {
               <p>
                 The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026. Salary TDS now falls under{' '}
                 <strong>Section 392</strong>, which replaces Section 192. The good news is that Budget 2026 kept
-                income tax slabs unchanged, so your rates are the same as last year.
+                income tax slabs unchanged, so your rates are the same as last year. You can also review all updated
+                sections in our{' '}
+                <a
+                  href="/tds-rates-2026-27"
+                  onClick={(e) => nav(e, '/tds-rates-2026-27')}
+                  className={linkCls}
+                >
+                  TDS Rates Chart for FY 2026-27
+                </a>
+                .
               </p>
             </section>
 
@@ -86,10 +121,25 @@ export const PillarSeoSection: React.FC = () => {
               </div>
 
               <p>
-                The new regime is the default. It gives a ₹75,000 standard deduction and a Section 87A rebate of up to
-                ₹60,000, so income up to ₹12 lakh is effectively tax-free. The old regime allows a ₹50,000 standard
-                deduction and exemptions such as 80C, but its rates are higher for most incomes. Compare both before
-                you choose.
+                The{' '}
+                <a
+                  href="/tds-calculator"
+                  onClick={(e) => nav(e, '/tds-calculator', 'tds', 'salary')}
+                  className={linkCls}
+                >
+                  new regime
+                </a>{' '}
+                is the default. It gives a ₹75,000 standard deduction and a Section 87A rebate of up to ₹60,000, so
+                income up to ₹12 lakh is effectively tax-free. The old regime allows a ₹50,000 standard deduction and
+                exemptions such as 80C and{' '}
+                <a
+                  href="/hra-exemption-calculator"
+                  onClick={(e) => nav(e, '/hra-exemption-calculator', 'hra')}
+                  className={linkCls}
+                >
+                  HRA exemption
+                </a>
+                , but its rates are higher for most incomes. Compare both before you choose.
               </p>
             </section>
 
@@ -144,7 +194,25 @@ export const PillarSeoSection: React.FC = () => {
                 you submit, so a few things can change the figure:
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-[15px]">
-                <li>Other income, such as interest or rent, that you haven&apos;t reported</li>
+                <li>
+                  Other income, such as{' '}
+                  <a
+                    href="/tds-on-fd-calculator"
+                    onClick={(e) => nav(e, '/tds-on-fd-calculator', 'tds', 'fd')}
+                    className={linkCls}
+                  >
+                    FD interest
+                  </a>{' '}
+                  or{' '}
+                  <a
+                    href="/tds-on-rent-calculator"
+                    onClick={(e) => nav(e, '/tds-on-rent-calculator', 'tds', 'rent')}
+                    className={linkCls}
+                  >
+                    rent
+                  </a>
+                  , that you haven&apos;t reported
+                </li>
                 <li>Investment declarations submitted late</li>
                 <li>
                   A job change mid-year, since your previous employer&apos;s deductions are included in the calculation
@@ -162,8 +230,32 @@ export const PillarSeoSection: React.FC = () => {
                   against your payslips when you file.
                 </li>
                 <li>
-                  <strong>PF withdrawals:</strong> A premature EPF withdrawal of ₹50,000 or more before five years of
-                  service attracts 10% TDS under Section 392, unless you submit the required declaration.
+                  <strong>PF withdrawals:</strong> A{' '}
+                  <a
+                    href="/pf-withdrawal-guide"
+                    onClick={(e) => nav(e, '/pf-withdrawal-guide')}
+                    className={linkCls}
+                  >
+                    premature EPF withdrawal
+                  </a>{' '}
+                  of ₹50,000 or more before five years of service attracts 10% TDS under Section 392, unless you submit
+                  the{' '}
+                  <a
+                    href="/form-15g-pf-withdrawal"
+                    onClick={(e) => nav(e, '/form-15g-pf-withdrawal')}
+                    className={linkCls}
+                  >
+                    Form 15G / 15H declaration
+                  </a>
+                  . You can also project your balance with our{' '}
+                  <a
+                    href="/epf-interest-calculator"
+                    onClick={(e) => nav(e, '/epf-interest-calculator', 'epf')}
+                    className={linkCls}
+                  >
+                    EPF Interest Calculator
+                  </a>
+                  .
                 </li>
                 <li>
                   <strong>PAN:</strong> Without a valid PAN, higher deduction rates apply, so keep it linked to your
@@ -191,7 +283,14 @@ export const PillarSeoSection: React.FC = () => {
             Quick Reference TDS Rate &amp; Threshold Table (FY 2026-27)
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Verified statutory exemption thresholds and deduction rates applicable across India for FY 2026-27.
+            Verified statutory exemption thresholds and deduction rates applicable across India for FY 2026-27.{' '}
+            <a
+              href="/tds-rates-2026-27"
+              onClick={(e) => nav(e, '/tds-rates-2026-27')}
+              className={linkCls}
+            >
+              View full TDS rates guide →
+            </a>
           </p>
         </div>
 
