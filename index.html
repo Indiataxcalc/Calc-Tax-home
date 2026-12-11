@@ -1,178 +1,715 @@
-<!doctype html>
-<html lang="en-IN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#7C3AED" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>How to Start an EV Charging Station Business in India — Official eBook</title>
+  <meta name="description" content="58-page practical beginner's guide to starting an EV charging station in India: investment budgets, DISCOM 3-phase load, MoP 2024 rules, profit math, 8 bonuses & 7 Excel templates." />
+  <style>
+    :root {
+      --ev-primary: #0B3334;
+      --ev-primary-2: #135A5B;
+      --ev-accent: #D97706;
+      --ev-amber-bg: #FEF3C7;
+      --ev-surface: #F3F8F6;
+      --ev-border: #CBD5E1;
+      --ev-text: #1E293B;
+      --ev-muted: #475569;
+      --ev-green: #059669;
+      --ev-wa: #25D366;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0 0 76px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      color: var(--ev-text);
+      background: #FFFFFF;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
 
-    <!-- Favicons & Google Search Brand Icons -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    .evlp-wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
 
-    <!-- Default Demo SEO Metadata (Dynamically updated per route via src/data/pageSeo.ts) -->
-    <title>Salary TDS Calculator India 2027: Monthly TDS for FY 2026-27 | calctax.in</title>
-    <meta
-      name="description"
-      content="Demo SEO: Calculate Indian TDS on Salary (192), FD Interest (194A), Rent (194I/194IB), HRA Exemption (10(13A)), and EPF Interest (8.25%) for FY 2026-27 on calctax.in."
-    />
-    <meta
-      name="keywords"
-      content="calctax.in, tax calculator india, tds calculator fy 2026-27, tax reduction calculator, hra exemption calculator, epf calculator"
-    />
-    <meta name="author" content="Sumit Roy" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://calctax.in/" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    /* Top Urgency Bar */
+    .evlp-topbar {
+      background: linear-gradient(90deg, #0B3334, #104A4B, #0B3334);
+      color: #FFFFFF;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .evlp-pill {
+      display: inline-block;
+      background: #FBBF24;
+      color: #0F172A;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
 
-    <!-- OpenGraph Social Metadata -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="calctax.in" />
-    <meta property="og:url" content="https://calctax.in/" />
-    <meta property="og:title" content="calctax.in – Indian Tax, TDS, HRA &amp; EPF Calculator (FY 2026-27)" />
-    <meta
-      property="og:description"
-      content="Instant, verified Indian TDS Calculator, HRA Exemption Calculator, and EPF Calculator for FY 2026-27 (AY 2027-28)."
-    />
-    <meta property="og:image" content="https://calctax.in/logo-512.png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
+    /* Hero */
+    .evlp-hero {
+      background: linear-gradient(180deg, #EFF7F4 0%, #FFFFFF 100%);
+      padding: 28px 0 36px;
+    }
+    .evlp-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .evlp-kicker {
+      display: inline-block;
+      background: #D1FAE5;
+      color: var(--ev-primary);
+      border: 1px solid #A7F3D0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .evlp-h1 {
+      margin: 0 0 12px;
+      font-size: 27px;
+      line-height: 1.18;
+      font-weight: 800;
+      color: var(--ev-primary);
+      letter-spacing: -0.02em;
+    }
+    .evlp-sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--ev-muted);
+    }
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="calctax.in – Indian Tax, TDS, HRA &amp; EPF Calculator (FY 2026-27)" />
-    <meta
-      name="twitter:description"
-      content="Instant, verified Indian TDS Calculator, HRA Exemption Calculator, and EPF Calculator for FY 2026-27 (AY 2027-28)."
-    />
-    <meta name="twitter:image" content="https://calctax.in/logo-512.png" />
+    /* Price Card */
+    .evlp-price-card {
+      background: #FFFFFF;
+      border: 2px solid #A7F3D0;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(11, 51, 52, 0.08);
+    }
+    .evlp-price-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .evlp-badge-offer {
+      background: var(--ev-amber-bg);
+      color: #92400E;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .evlp-next-price { font-size: 11.5px; font-weight: 700; color: #DC2626; }
+    .evlp-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .evlp-price-main { font-size: 32px; font-weight: 800; color: var(--ev-primary); }
+    .evlp-price-old { font-size: 15px; color: #94A3B8; text-decoration: line-through; margin-left: 8px; font-weight: 600; }
+    .evlp-save {
+      background: #D1FAE5;
+      color: #065F46;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-left: 8px;
+    }
+    .evlp-meta-right { text-align: right; font-size: 11.5px; color: var(--ev-muted); font-weight: 600; line-height: 1.3; }
 
-    <!-- Typography: Plus Jakarta Sans (Display), Public Sans (Body), JetBrains Mono (Tabular Figures) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    .evlp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: linear-gradient(90deg, var(--ev-primary), var(--ev-primary-2));
+      box-shadow: 0 8px 20px rgba(11, 51, 52, 0.22);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .evlp-btn:hover { opacity: 0.95; transform: translateY(-1px); }
+    .evlp-btn-amber { background: #FBBF24; color: #0F172A; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+    .evlp-btn-wa { background: var(--ev-wa); color: #FFFFFF; box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28); }
+    .evlp-trust { text-align: center; font-size: 11.5px; color: var(--ev-muted); margin-top: 10px; font-weight: 500; }
 
-    <!-- Schema.org Organization + WebSite Markup (Displays Brand Logo in Google Search) -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://calctax.in/#organization",
-            "name": "calctax.in",
-            "url": "https://calctax.in",
-            "logo": {
-              "@type": "ImageObject",
-              "url": "https://calctax.in/logo-512.png",
-              "width": 512,
-              "height": 512
-            },
-            "founder": {
-              "@type": "Person",
-              "name": "Sumit Roy",
-              "email": "sumitroy2110@gmail.com"
-            }
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://calctax.in/#website",
-            "name": "calctax.in",
-            "url": "https://calctax.in",
-            "inLanguage": "en-IN",
-            "publisher": {
-              "@id": "https://calctax.in/#organization"
-            }
-          },
-          {
-            "@type": "WebApplication",
-            "name": "calctax.in",
-            "url": "https://calctax.in",
-            "image": "https://calctax.in/logo-512.png",
-            "applicationCategory": "FinanceApplication",
-            "operatingSystem": "All",
-            "browserRequirements": "Requires JavaScript",
-            "inLanguage": "en-IN",
-            "description": "Free Indian Income Tax and TDS calculation tools for FY 2026-27 (AY 2027-28), featuring TDS Calculator (192, 194A, 194I/194IB), HRA Exemption Calculator (Section 10(13A)), and EPF Calculator (8.25%).",
-            "author": {
-              "@type": "Person",
-              "name": "Sumit Roy",
-              "email": "sumitroy2110@gmail.com",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Bamangachi, Murali, North 24 Parganas",
-                "addressRegion": "West Bengal",
-                "addressCountry": "IN"
-              }
-            },
-            "offers": {
-              "@type": "Offer",
-              "price": "0",
-              "priceCurrency": "INR"
-            }
+    .evlp-cover-box {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      background: #F6F5F0;
+    }
+
+    /* Sections */
+    .evlp-sec { padding: 36px 0; border-top: 1px solid #F1F5F9; }
+    .evlp-sec-tint { background: var(--ev-surface); border-top: 1px solid #D1FAE5; border-bottom: 1px solid #D1FAE5; }
+    .evlp-sec-dark { background: linear-gradient(135deg, #0B3334 0%, #104647 60%, #082627 100%); color: #FFFFFF; border-top: none; }
+    .evlp-eyebrow { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ev-accent); margin-bottom: 4px; }
+    .evlp-h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; color: var(--ev-primary); line-height: 1.25; }
+    .evlp-sec-dark .evlp-h2 { color: #FFFFFF; }
+    .evlp-lead { margin: 0 0 20px; font-size: 14px; color: var(--ev-muted); }
+
+    /* Grid Cards */
+    .evlp-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .evlp-card {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .evlp-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #D1FAE5;
+      color: var(--ev-primary);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .evlp-num.amber { background: var(--ev-amber-bg); color: #92400E; }
+    .evlp-card h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; color: #0F172A; }
+    .evlp-card p { margin: 0; font-size: 13px; color: var(--ev-muted); }
+
+    /* Inside Gallery */
+    .evlp-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .evlp-thumb {
+      background: #FFFFFF;
+      border: 1px solid var(--ev-border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: left;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .evlp-thumb:hover { box-shadow: 0 10px 24px rgba(11, 51, 52, 0.12); transform: translateY(-2px); }
+    .evlp-thumb img { border-radius: 8px; border: 1px solid #F1F5F9; }
+    .evlp-thumb-title { font-size: 12px; font-weight: 700; color: var(--ev-primary); margin-top: 8px; }
+    .evlp-thumb-sub { font-size: 11px; color: var(--ev-muted); }
+
+    /* Accordion */
+    .evlp-acc-item {
+      border: 1px solid var(--ev-border);
+      border-radius: 14px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .evlp-acc-item.highlight { border-color: #FCD34D; background: #FFFBEB; }
+    .evlp-acc-btn {
+      width: 100%;
+      background: #F5F9F8;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      gap: 12px;
+    }
+    .evlp-acc-item.highlight .evlp-acc-btn { background: #FEF3C7; }
+    .evlp-acc-kicker { display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; color: #B45309; }
+    .evlp-acc-title { font-size: 14.5px; font-weight: 800; color: var(--ev-primary); }
+    .evlp-acc-arrow { font-size: 12px; color: var(--ev-muted); transition: transform 0.25s ease; }
+    .evlp-acc-item.open .evlp-acc-arrow { transform: rotate(180deg); }
+    .evlp-acc-body { display: none; padding: 0 16px 14px; border-top: 1px solid #F1F5F9; font-size: 13px; color: #334155; }
+    .evlp-acc-item.open .evlp-acc-body { display: block; }
+    .evlp-acc-body ul { margin: 12px 0 0; padding-left: 18px; }
+    .evlp-acc-body li { margin-bottom: 8px; }
+
+    /* Bundle & Final */
+    .evlp-bundle-grid, .evlp-final-grid { display: grid; grid-template-columns: 1fr; gap: 22px; align-items: center; }
+    .evlp-check-list { list-style: none; padding: 0; margin: 0 0 20px; font-size: 13.5px; }
+    .evlp-check-list li { display: flex; gap: 10px; margin-bottom: 10px; }
+    .evlp-check-list span.chk { color: #FBBF24; font-weight: 800; }
+
+    .evlp-final-box {
+      background: #FFFFFF;
+      border: 1px solid #A7F3D0;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(11, 51, 52, 0.06);
+    }
+    .evlp-final-cover { max-width: 190px; margin: 0 auto; border-radius: 12px; overflow: hidden; border: 1px solid #E2E8F0; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); }
+    .evlp-btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+    /* Footer */
+    .evlp-footer { background: #F8FAFC; border-top: 1px solid #E2E8F0; padding: 26px 18px; text-align: center; font-size: 12px; color: var(--ev-muted); }
+    .evlp-legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 12px 0; }
+    .evlp-legal-links button { background: none; border: none; color: var(--ev-primary); font-weight: 700; font-size: 12px; padding: 0; }
+    .evlp-legal-links button:hover { text-decoration: underline; }
+
+    /* Sticky Mobile Bar */
+    .evlp-sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--ev-border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 40;
+    }
+    .evlp-sticky-btn { max-width: 240px; padding: 11px 16px; font-size: 14px; }
+
+    /* Modal */
+    .evlp-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .evlp-modal.active { display: flex; }
+    .evlp-modal-card {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .evlp-modal-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #F1F5F9; padding-bottom: 10px; margin-bottom: 12px; }
+    .evlp-modal-hdr h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--ev-primary); }
+    .evlp-close { background: none; border: none; font-size: 18px; font-weight: 700; color: var(--ev-muted); padding: 4px 8px; }
+
+    /* Desktop Breakpoints */
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .evlp-sticky { display: none; }
+      .evlp-h1 { font-size: 36px; }
+      .evlp-h2 { font-size: 26px; }
+      .evlp-hero { padding: 48px 0 56px; }
+      .evlp-hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 40px; }
+      .evlp-grid-2 { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .evlp-gallery { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .evlp-bundle-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .evlp-final-grid { grid-template-columns: 0.4fr 1fr; gap: 32px; }
+      .evlp-btn-row { flex-direction: row; }
+      .evlp-sec { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Launch Offer Bar -->
+  <div class="evlp-topbar">
+    <span class="evlp-pill">FIRST 50 OFFER</span>
+    Get Complete 58-Page eBook + 7 Excel Templates at <strong>₹349</strong> (Actual ₹999 • ₹499 after 50 copies)
+  </div>
+
+  <!-- 1. HERO SECTION -->
+  <header class="evlp-hero">
+    <div class="evlp-wrap evlp-hero-grid">
+      <div>
+        <div class="evlp-kicker">58-Page Complete Guide • MoP 2024 &amp; PM E-DRIVE</div>
+        <h1 class="evlp-h1">Start Your EV Charging Station Business in India Without Costly Mistakes</h1>
+        <p class="evlp-sub">Understand every Rupee cost, DISCOM 3-phase load rule, site permission, and monthly profit formula in plain, easy English before you invest.</p>
+
+        <div class="evlp-price-card">
+          <div class="evlp-price-top">
+            <span class="evlp-badge-offer">⚡ First 50 Buyers Only</span>
+            <span class="evlp-next-price">After 50 Copies: ₹499</span>
+          </div>
+          <div class="evlp-price-row">
+            <div>
+              <span class="evlp-price-main">₹349</span>
+              <span class="evlp-price-old">₹999</span>
+              <span class="evlp-save">65% OFF (Save ₹650)</span>
+            </div>
+            <div class="evlp-meta-right">58-Page PDF<br />+ 7 Excel Sheets</div>
+          </div>
+          <!-- Replace href with your Razorpay Payment Page URL -->
+          <a href="https://razorpay.me/@sumitroy6066?amount=Wgh2WqgWWdyx7%2BiKKkCs3Q%3D%3D" class="evlp-btn">
+            Download Now for ₹349 →
+          </a>
+          <div class="evlp-trust">Instant PDF &amp; Excel Download • UPI / Card via Razorpay</div>
+        </div>
+      </div>
+
+      <div class="evlp-cover-box">
+        <img src="/ev-book/images/cover-3d.jpg" alt="How to Start an EV Charging Station Business in India eBook" width="900" height="900" fetchpriority="high" />
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. KEY HIGHLIGHTS -->
+  <section class="evlp-sec">
+    <div class="evlp-wrap">
+      <div class="evlp-eyebrow">Why Investors Love This Guide</div>
+      <h2 class="evlp-h2">What You'll Master Inside</h2>
+      <p class="evlp-lead">Everything explained step by step for Indian entrepreneurs—no confusing engineering jargon.</p>
+
+      <div class="evlp-grid-2">
+        <div class="evlp-card">
+          <div class="evlp-num">01</div>
+          <div>
+            <h3>Real Project Budgets (₹3.8L to ₹31L)</h3>
+            <p>Complete cost breakdown for Small AC Hub (2×7.4 kW), Medium Hybrid (30 kW DC), and Highway Hub—plus hidden vendor charges.</p>
+          </div>
+        </div>
+        <div class="evlp-card">
+          <div class="evlp-num amber">02</div>
+          <div>
+            <h3>DISCOM 3-Phase Load &amp; MoP 2024</h3>
+            <p>Exact steps for LT/HT load sanction, single-part EV tariffs, de-licensed station rules, and honest PM E-DRIVE subsidy reality.</p>
+          </div>
+        </div>
+        <div class="evlp-card">
+          <div class="evlp-num">03</div>
+          <div>
+            <h3>Monthly Profit &amp; Break-Even Cars/Day</h3>
+            <p>Calculate exact daily kWh needed to break even, per-unit margins, and 36-month cumulative payback timelines.</p>
+          </div>
+        </div>
+        <div class="evlp-card">
+          <div class="evlp-num amber">04</div>
+          <div>
+            <h3>8 Bonuses + 7 Editable Excel Templates</h3>
+            <p>Ready-to-fill Cost Sheet, Vendor Quote Matrix, Bank DPR Outline, Landowner Checklist, and 30-Day Launch Plan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INSIDE THE BOOK GALLERY -->
+  <section class="evlp-sec evlp-sec-tint">
+    <div class="evlp-wrap">
+      <div class="evlp-eyebrow">Real Inside Pages</div>
+      <h2 class="evlp-h2">Peek Inside the 58-Page eBook</h2>
+      <p class="evlp-lead">Tap any page below to zoom in and inspect the clear fonts, real Indian budgets, and profit charts.</p>
+
+      <div class="evlp-gallery">
+        <button type="button" class="evlp-thumb" data-zoom="images/inside-1-index.jpg" data-title="Page 3 — Full Table of Contents">
+          <img src="/ev-book/images/inside-1-index.jpg" alt="Book Index Page" loading="lazy" width="900" height="1273" />
+          <div class="evlp-thumb-title">1. Index &amp; Contents</div>
+          <div class="evlp-thumb-sub">12 Chapters + Bonuses</div>
+        </button>
+        <button type="button" class="evlp-thumb" data-zoom="images/inside-2-budget.jpg" data-title="Page 14 — Capex & Investment Breakdown">
+          <img src="/ev-book/images/inside-2-budget.jpg" alt="Investment Cost Breakdown Chart" loading="lazy" width="900" height="1273" />
+          <div class="evlp-thumb-title">2. Budget Charts</div>
+          <div class="evlp-thumb-sub">₹3.8L / ₹14.5L / ₹31L</div>
+        </button>
+        <button type="button" class="evlp-thumb" data-zoom="images/inside-3-site.jpg" data-title="Page 24 — Site Layout & Amenities">
+          <img src="/ev-book/images/inside-3-site.jpg" alt="EV Station Site Illustration" loading="lazy" width="900" height="1273" />
+          <div class="evlp-thumb-title">3. Site Case Studies</div>
+          <div class="evlp-thumb-sub">Location &amp; Footfall</div>
+        </button>
+        <button type="button" class="evlp-thumb" data-zoom="images/inside-4-profit.jpg" data-title="Page 38 — Monthly Profit & Cash Flow">
+          <img src="/ev-book/images/inside-4-profit.jpg" alt="Monthly Profit and Cash Flow Chart" loading="lazy" width="900" height="1273" />
+          <div class="evlp-thumb-title">4. Profit &amp; Payback</div>
+          <div class="evlp-thumb-sub">36-Month Cash Flow</div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DETAILED BOOK CONTENTS -->
+  <section class="evlp-sec">
+    <div class="evlp-wrap">
+      <div class="evlp-eyebrow">Complete Chapter-by-Chapter Breakdown</div>
+      <h2 class="evlp-h2">Everything Covered Inside the Book</h2>
+      <p class="evlp-lead">Tap any part to see all 12 chapters, 8 bonus toolkits, and 7 working templates included.</p>
+
+      <div class="evlp-grid-2">
+        <div class="evlp-acc-item open">
+          <button type="button" class="evlp-acc-btn">
+            <span>
+              <span class="evlp-acc-kicker">Part I • Pages 4–22</span>
+              <span class="evlp-acc-title">Foundations, Chargers &amp; Power Supply</span>
+            </span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body">
+            <ul>
+              <li><strong>Intro — Why Planning Beats Hype:</strong> Avoiding sales pitches and building on real Indian unit economics.</li>
+              <li><strong>Ch 1 — Business Basics:</strong> Private vs. Semi-restricted vs. Public stations, UPI/CMS billing, and 4 Indian models.</li>
+              <li><strong>Ch 2 — Charger Types &amp; Compatibility:</strong> AC (3.3–22 kW) vs. DC (30–120 kW) and car BMS/OBC charging limits.</li>
+              <li><strong>Ch 3 — Project Cost &amp; Investment:</strong> Detailed ₹3.8L, ₹14.5L &amp; ₹31L budgets, hidden costs, and quote decoding.</li>
+              <li><strong>Ch 4 — 3-Phase Power &amp; Load Sanction:</strong> Connected load math, DISCOM application steps, earthing, and solar reality.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="evlp-acc-item open">
+          <button type="button" class="evlp-acc-btn">
+            <span>
+              <span class="evlp-acc-kicker">Part II • Pages 23–35</span>
+              <span class="evlp-acc-title">Site Selection, Rules &amp; Partners</span>
+            </span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body">
+            <ul>
+              <li><strong>Ch 5 — Land &amp; Site Feasibility:</strong> Highways, malls, RWAs, and fleet hubs—turning radius and demand validation.</li>
+              <li><strong>Ch 6 — Permissions &amp; Govt Rules:</strong> MoP Sept 2024 guidelines, state NOCs, OMC tenders, and PM E-DRIVE rules.</li>
+              <li><strong>Ch 7 — Installation &amp; Commissioning:</strong> Civil pads, bollards, earthing tests, monsoon protection, and vendor SLAs.</li>
+              <li><strong>Ch 8 — Vendors, CPOs &amp; Partnerships:</strong> Buy-and-operate vs. CPO franchise, 10 vendor questions, and lease clauses.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="evlp-acc-item">
+          <button type="button" class="evlp-acc-btn">
+            <span>
+              <span class="evlp-acc-kicker">Part III • Pages 36–47</span>
+              <span class="evlp-acc-title">Money Math, Risks &amp; Launch Roadmap</span>
+            </span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body">
+            <ul>
+              <li><strong>Ch 9 — Revenue &amp; Break-Even Math:</strong> Fixed vs. variable costs, Conservative/Base/Optimistic scenarios, and GST note.</li>
+              <li><strong>Ch 10 — Finance &amp; Bank DPR:</strong> Lender-ready project report structure, bank loans, and verifying govt schemes.</li>
+              <li><strong>Ch 11 — Mistakes &amp; Troubleshooting:</strong> 6 costly beginner traps and practical post-launch fixes.</li>
+              <li><strong>Ch 12 — 30-Day Launch Roadmap:</strong> Week-by-week action checklist from site shortlist to opening day.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="evlp-acc-item highlight">
+          <button type="button" class="evlp-acc-btn">
+            <span>
+              <span class="evlp-acc-kicker">Part IV • Pages 48–58 + Excel Pack</span>
+              <span class="evlp-acc-title">8 Bonuses + 7 Templates + Beginner Q&amp;A</span>
+            </span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body">
+            <ul>
+              <li><strong>8 Actionable Bonuses:</strong> Investment Calculator, 3-Phase Checklist, Land Scorecard, Vendor Sheet, Sample DPR, Permission Tracker, Landowner Checklist, and 30-Day Marketing Kit.</li>
+              <li><strong>7 Editable Excel Templates (.xlsx):</strong> Auto-calculating Project Cost, Load Estimation, Site Scoring, Vendor Matrix, Unit Economics, Permission Tracker &amp; Commissioning Sign-Off.</li>
+              <li><strong>12 Honest Q&amp;As + Official Sources:</strong> Direct MoP, PM E-DRIVE, and BEE links.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BUNDLE SHOWCASE -->
+  <section class="evlp-sec evlp-sec-dark">
+    <div class="evlp-wrap evlp-bundle-grid">
+      <div class="evlp-cover-box">
+        <img src="/ev-book/images/cover-bundle.jpg" alt="EV Charging Business eBook and Tablet Bundle" loading="lazy" width="900" height="675" />
+      </div>
+      <div>
+        <span class="evlp-pill" style="margin-bottom: 12px; padding: 4px 10px;">ACTUAL PRICE ₹999 • FIRST 50: ₹349 (THEN ₹499)</span>
+        <h2 class="evlp-h2" style="margin-bottom: 14px;">Who Should Grab This Complete Toolkit?</h2>
+        <ul class="evlp-check-list">
+          <li><span class="chk">✓</span><span>Commercial plot, highway dhaba, hotel, or mall owners</span></li>
+          <li><span class="chk">✓</span><span>First-time investors evaluating ₹4L to ₹30L EV projects</span></li>
+          <li><span class="chk">✓</span><span>Petrol pump dealers &amp; commercial fleet operators</span></li>
+          <li><span class="chk">✓</span><span>Anyone wanting honest Indian numbers before paying a vendor</span></li>
+        </ul>
+        <a href="https://razorpay.me/@sumitroy6066?amount=Wgh2WqgWWdyx7%2BiKKkCs3Q%3D%3D" class="evlp-btn evlp-btn-amber">
+          Lock In ₹349 Price Before Next Batch (₹499) →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 5 FAQs -->
+  <section class="evlp-sec">
+    <div class="evlp-wrap">
+      <div class="evlp-eyebrow">Got Questions?</div>
+      <h2 class="evlp-h2" style="margin-bottom: 18px;">Frequently Asked Questions</h2>
+
+      <div style="display: grid; gap: 10px;">
+        <div class="evlp-acc-item">
+          <button type="button" class="evlp-acc-btn" style="background: #FFFFFF;">
+            <span class="evlp-acc-title" style="font-size: 14px;">1. How will I receive the eBook &amp; Excel templates after paying ₹349?</span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body"><p style="margin: 10px 0 0;">Immediately after your Razorpay payment succeeds, you are redirected to our Thank You page where you can download both the 58-page PDF eBook and the 7-tab Excel templates file.</p></div>
+        </div>
+        <div class="evlp-acc-item">
+          <button type="button" class="evlp-acc-btn" style="background: #FFFFFF;">
+            <span class="evlp-acc-title" style="font-size: 14px;">2. Can I read it on mobile and print the 7 templates?</span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body"><p style="margin: 10px 0 0;">Yes! The PDF uses large 12.5pt+ fonts for comfortable smartphone reading, and you also get a separate .xlsx Excel workbook with auto-calculating formulas.</p></div>
+        </div>
+        <div class="evlp-acc-item">
+          <button type="button" class="evlp-acc-btn" style="background: #FFFFFF;">
+            <span class="evlp-acc-title" style="font-size: 14px;">3. Are the rules, tariffs, and costs specific to India?</span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body"><p style="margin: 10px 0 0;">100% India-specific. Every chapter covers Ministry of Power (Sept 2024) guidelines, PM E-DRIVE, state DISCOM 3-phase connections, UPI payments, and real ₹/kWh economics.</p></div>
+        </div>
+        <div class="evlp-acc-item">
+          <button type="button" class="evlp-acc-btn" style="background: #FFFFFF;">
+            <span class="evlp-acc-title" style="font-size: 14px;">4. Do I need an engineering or electrical background?</span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body"><p style="margin: 10px 0 0;">Not at all. Everything—from kW vs. kWh to earthing pits and vendor quotes—is explained in plain, beginner-friendly English with worked examples.</p></div>
+        </div>
+        <div class="evlp-acc-item">
+          <button type="button" class="evlp-acc-btn" style="background: #FFFFFF;">
+            <span class="evlp-acc-title" style="font-size: 14px;">5. What if my payment deducts or I need help downloading?</span>
+            <span class="evlp-acc-arrow">▼</span>
+          </button>
+          <div class="evlp-acc-body"><p style="margin: 10px 0 0;">Just tap the WhatsApp Help button below with your payment screenshot or email ID—we will send your files directly on WhatsApp.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FINAL CTA + WHATSAPP SUPPORT -->
+  <section class="evlp-sec evlp-sec-tint">
+    <div class="evlp-wrap">
+      <div class="evlp-final-box evlp-final-grid">
+        <div class="evlp-final-cover">
+          <img src="/ev-book/images/cover-flat.jpg" alt="EV Charging Business in India Cover" loading="lazy" width="700" height="1050" />
+        </div>
+        <div>
+          <div class="evlp-eyebrow">Actual Price ₹999 • First 50 Offer: ₹349 (After 50 Copies: ₹499)</div>
+          <h2 class="evlp-h2">Ready to Plan Your EV Station the Smart Way?</h2>
+          <p class="evlp-lead" style="margin-bottom: 12px;">Download the complete 58-page eBook + 8 Bonuses + 7 Editable Excel Templates now, or message us on WhatsApp if you need any help.</p>
+          <div class="evlp-btn-row">
+            <a href="https://razorpay.me/@sumitroy6066?amount=Wgh2WqgWWdyx7%2BiKKkCs3Q%3D%3D" class="evlp-btn">Buy Now — ₹349</a>
+            <!-- Replace 919876543210 with your WhatsApp number -->
+            <a href="https://wa.me/919877457943?s=t" target="_blank" rel="noopener noreferrer" class="evlp-btn evlp-btn-wa">
+              💬 WhatsApp Help
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FOOTER -->
+  <footer class="evlp-footer">
+    <div class="evlp-wrap">
+      <div>Educational guide for Indian EV entrepreneurs. Budgets &amp; monthly profits are illustrative examples.</div>
+      <div class="evlp-legal-links">
+        <button type="button" data-legal="privacy">Privacy Policy</button>
+        <button type="button" data-legal="terms">Terms &amp; Conditions</button>
+        <button type="button" data-legal="refund">Refund Policy</button>
+        <button type="button" data-legal="contact">Contact Us</button>
+      </div>
+      <div>© 2026 EV Business Guide India</div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="evlp-sticky">
+    <div>
+      <div style="font-size: 11px; color: #64748B;">
+        <span style="text-decoration: line-through;">₹999</span>
+        <span style="background: #FEF3C7; color: #92400E; font-weight: 800; padding: 1px 6px; border-radius: 4px; margin-left: 4px; font-size: 10px;">FIRST 50</span>
+      </div>
+      <div style="font-size: 19px; font-weight: 800; color: #0B3334; line-height: 1.1;">₹349 <span style="font-size: 11px; color: #059669; font-weight: 700;">PDF + Excel</span></div>
+    </div>
+    <a href="https://razorpay.me/@sumitroy6066?amount=Wgh2WqgWWdyx7%2BiKKkCs3Q%3D%3D" class="evlp-btn evlp-sticky-btn">Buy Now — ₹349</a>
+  </div>
+
+  <!-- Zoom Modal -->
+  <div id="evlpZoomModal" class="evlp-modal">
+    <div class="evlp-modal-card">
+      <div class="evlp-modal-hdr">
+        <h3 id="evlpZoomTitle">Page Preview</h3>
+        <button type="button" class="evlp-close" id="evlpZoomClose">✕</button>
+      </div>
+      <img id="evlpZoomImg" src="" alt="Book Page Preview" style="border-radius: 8px; border: 1px solid #E2E8F0;" />
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
+  <div id="evlpLegalModal" class="evlp-modal">
+    <div class="evlp-modal-card">
+      <div class="evlp-modal-hdr">
+        <h3 id="evlpLegalTitle">Policy</h3>
+        <button type="button" class="evlp-close" id="evlpLegalClose">✕</button>
+      </div>
+      <p id="evlpLegalBody" style="font-size: 13px; color: #475569; margin: 0;"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.evlp-acc-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.closest('.evlp-acc-item').classList.toggle('open');
+        });
+      });
+
+      var zoomModal = document.getElementById('evlpZoomModal');
+      var zoomTitle = document.getElementById('evlpZoomTitle');
+      var zoomImg = document.getElementById('evlpZoomImg');
+      document.querySelectorAll('[data-zoom]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          zoomTitle.textContent = el.getAttribute('data-title');
+          zoomImg.src = el.getAttribute('data-zoom');
+          zoomModal.classList.add('active');
+        });
+      });
+      document.getElementById('evlpZoomClose').addEventListener('click', function () {
+        zoomModal.classList.remove('active');
+      });
+
+      var legalCopy = {
+        privacy: { title: 'Privacy Policy', body: 'We collect only your name, email, and phone number during Razorpay checkout to deliver your eBook PDF and Excel templates. Your information is never sold or shared.' },
+        terms: { title: 'Terms & Conditions', body: 'This 58-page eBook and 7 Excel templates are licensed for personal and single-business planning use only. Unauthorized sharing or reselling is prohibited.' },
+        refund: { title: 'Refund & Cancellation Policy', body: 'Since this is an instant digital download (PDF + Excel), all sales are final and non-refundable once delivered. For any technical issue, contact us on WhatsApp within 48 hours.' },
+        contact: { title: 'Contact Us', body: 'For order or download support, message us on WhatsApp (+91-9877457943) or email support@yourdomain.in (Mon–Sat, 10 AM – 7 PM IST).' }
+      };
+      var legalModal = document.getElementById('evlpLegalModal');
+      document.querySelectorAll('[data-legal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var info = legalCopy[btn.getAttribute('data-legal')];
+          if (info) {
+            document.getElementById('evlpLegalTitle').textContent = info.title;
+            document.getElementById('evlpLegalBody').textContent = info.body;
+            legalModal.classList.add('active');
           }
-        ]
-      }
-    </script>
-
-    <!-- Schema.org FAQPage Markup -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is TDS on salary and how does it work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "TDS (Tax Deducted at Source) is an advance tax collection mechanism where your employer estimates your full-year income tax and deducts a proportionate amount each month. Under the Income-tax Act, 2025 (effective 1 April 2026), salary TDS falls under Section 392, replacing Section 192."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How can I reduce monthly TDS on my salary for FY 2026-27?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Under the default New Tax Regime for FY 2026-27, a ₹75,000 standard deduction and Section 87A rebate up to ₹60,000 make income up to ₹12,00,000 (₹12,75,000 gross salary) effectively tax-free with zero TDS. Compare the Old Regime if you claim HRA, 80C, or 80D deductions."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When is TDS deducted on FD interest and what are Form 15G / 15H?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Banks deduct 10% TDS (20% without PAN) when annual FD interest exceeds ₹50,000 for general citizens or ₹1,00,000 for senior citizens in FY 2026-27. Eligible taxpayers below the taxable limit can submit Form 15G or Form 15H to avoid TDS."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is Form 130?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "From FY 2026-27, Form 130 is your annual salary TDS certificate under the Income-tax Act, 2025. Check it against your monthly payslips when filing your Income Tax Return."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is EPF withdrawal taxable and when does 10% TDS apply?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "EPF withdrawals after 5 years of continuous service are tax-free. Premature EPF withdrawal of ₹50,000 or more before 5 years of service attracts 10% TDS under Section 392 unless Form 15G/15H is submitted."
-            }
-          }
-        ]
-      }
-    </script>
-  </head>
-  <body class="bg-[#F5F3FF] text-slate-900 antialiased selection:bg-violet-200 selection:text-violet-950">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+        });
+      });
+      document.getElementById('evlpLegalClose').addEventListener('click', function () {
+        legalModal.classList.remove('active');
+      });
+    })();
+  </script>
+</body>
 </html>
