@@ -740,15 +740,15 @@ export const EvBookThankYouPage: React.FC<EvBookThankYouProps> = ({ onNavigate }
 
         <div className="mt-5 text-center">
           <a
-            href="/ev-book"
+            href="/e-book"
             onClick={(e) => {
               if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
               e.preventDefault();
-              onNavigate('/ev-book');
+              onNavigate('/e-book');
             }}
             className="text-xs font-semibold text-violet-700 hover:underline"
           >
-            ← Back to EV Book Page
+            ← Back to E-book Page
           </a>
         </div>
       </div>

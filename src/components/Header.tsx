@@ -186,15 +186,15 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
           </a>
 
           <a
-            href="/ev-book"
-            onClick={(e) => handleLinkClick(e, '/ev-book')}
+            href="/e-book"
+            onClick={(e) => handleLinkClick(e, '/e-book')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-violet-700 ${
-              currentPath === '/ev-book' || currentPath === '/ev-book/thank-you'
+              currentPath === '/e-book' || currentPath === '/ev-book' || currentPath === '/ev-book/thank-you'
                 ? 'text-violet-700 font-semibold'
                 : ''
             }`}
           >
-            EV Book
+            E-book
           </a>
 
           <a
@@ -263,15 +263,15 @@ export const Header: React.FC<HeaderProps> = ({ currentPath, onNavigate }) => {
             PF Withdrawal &amp; Tax Guide
           </a>
           <a
-            href="/ev-book"
-            onClick={(e) => handleLinkClick(e, '/ev-book')}
+            href="/e-book"
+            onClick={(e) => handleLinkClick(e, '/e-book')}
             className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
-              currentPath === '/ev-book' || currentPath === '/ev-book/thank-you'
+              currentPath === '/e-book' || currentPath === '/ev-book' || currentPath === '/ev-book/thank-you'
                 ? 'bg-violet-50 text-violet-800 font-semibold'
                 : 'text-slate-800 hover:bg-violet-50'
             }`}
           >
-            EV Book
+            E-book
           </a>
           <a
             href="/contact-us"

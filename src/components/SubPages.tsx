@@ -1038,7 +1038,7 @@ export const SubPages: React.FC<SubPagesProps> = ({
   }
 
   // EV Charging Station Business eBook (/ev-book and /ev-book/thank-you)
-  if (path === '/ev-book') {
+  if (path === '/e-book' || path === '/ev-book') {
     return <EvBookPage />;
   }
   if (path === '/ev-book/thank-you') {

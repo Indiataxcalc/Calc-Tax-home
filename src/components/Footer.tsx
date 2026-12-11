@@ -131,11 +131,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/ev-book"
-                  onClick={(e) => go(e, '/ev-book')}
+                  href="/e-book"
+                  onClick={(e) => go(e, '/e-book')}
                   className="hover:text-white transition-colors"
                 >
-                  EV Charging Business eBook
+                  E-book: EV Charging Business
                 </a>
               </li>
             </ul>
