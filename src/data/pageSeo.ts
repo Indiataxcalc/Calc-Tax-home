@@ -166,6 +166,29 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     ogImage: `${SITE_URL}/assets/epf-withdrawal-feature.jpg`,
     schemaType: 'Article',
   },
+  '/ev-book': {
+    path: '/ev-book',
+    breadcrumbLabel: 'EV Book',
+    title: 'How to Start an EV Charging Station Business in India — Official eBook | calctax.in',
+    description:
+      "58-page practical beginner's guide to starting an EV charging station in India: investment budgets, DISCOM 3-phase load, MoP 2024 rules, profit math, 8 bonuses & 7 Excel templates.",
+    keywords:
+      'ev charging station business india ebook, ev charging business plan india, ev charger cost india, mop 2024 ev guidelines',
+    ogType: 'website',
+    ogImage: `${SITE_URL}/assets/ev-cover-3d.jpg`,
+    schemaType: 'WebPage',
+  },
+  '/ev-book/thank-you': {
+    path: '/ev-book/thank-you',
+    breadcrumbLabel: 'EV Book Download',
+    title: 'Thank You & Download — EV Charging Station Business in India | calctax.in',
+    description:
+      'Download your 58-page EV Charging Station Business in India eBook PDF and 7 editable Excel templates.',
+    keywords: 'ev charging business ebook download',
+    robots: 'noindex, nofollow',
+    ogType: 'website',
+    schemaType: 'WebPage',
+  },
   '/about-us': {
     path: '/about-us',
     breadcrumbLabel: 'About Us',
