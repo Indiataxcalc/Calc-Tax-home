@@ -4,6 +4,9 @@
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand-primary: #7c3aed;
+  --color-brand-primary-dark: #6d28d9;
+  --color-brand-surface: #f5f3ff;
 }
 
 @layer base {
