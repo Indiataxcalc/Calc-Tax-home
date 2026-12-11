@@ -43,13 +43,14 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   },
   '/tds-calculator': {
     path: '/tds-calculator',
-    breadcrumbLabel: 'TDS Calculator',
-    title: 'TDS Calculator India (Sec 192, 194A, 194I/194IB) – FY 2026-27 | calctax.in',
+    breadcrumbLabel: 'TDS Calculator New Tax Regime India 2027',
+    title: 'TDS Calculator New Tax Regime India 2027 | FY 2026-27 Salary TDS',
     description:
-      'Demo SEO: Free all-in-one Indian TDS Calculator for Salary, Fixed Deposit Interest, and Rent deductions with FY 2026-27 thresholds and instant PDF export.',
+      'Calculate monthly salary TDS under the new tax regime for FY 2026-27 (AY 2027-28). Free estimate with slab rates, rebate, and worked example.',
     keywords:
-      'tds calculator india, section 192 tds, section 194a fd tds, section 194ib rent tds, fy 2026-27 tds',
+      'tds calculator new tax regime india 2027, fy 2026-27 salary tds, section 392 tds, new tax regime slabs 2026-27, form 130',
     ogType: 'website',
+    ogImage: `${SITE_URL}/assets/tds-new-regime-2027.webp`,
     schemaType: 'WebApplication',
   },
   '/tds-on-salary-calculator': {
@@ -65,34 +66,35 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
   },
   '/tds-on-rent-calculator': {
     path: '/tds-on-rent-calculator',
-    breadcrumbLabel: 'TDS on Rent Calculator',
-    title: 'TDS on Rent Calculator (Section 194IB 2% & 194I 10%) – FY 2026-27 | calctax.in',
+    breadcrumbLabel: 'Rent Tax Calculator India 2027',
+    title: 'Rent Tax Calculator India 2027: TDS, Rental Income & HRA',
     description:
-      'Demo SEO: Calculate TDS on monthly house or commercial rent above ₹50,000 under Section 194IB (2% via Form 26QC) and Section 194I (10%).',
+      'Calculate TDS on rent (2% / 10%), tax on rental income, and HRA exemption for FY 2026-27 (AY 2027-28). Updated for Income-tax Act, 2025 with worked example & FAQs.',
     keywords:
-      'tds on rent calculator, section 194ib calculator, form 26qc tds, section 194i rent tds',
+      'rent tax calculator india 2027, tds on rent calculator fy 2026-27, rental income tax india, hra exemption calculator, income tax act 2025 rent tds',
     ogType: 'website',
+    ogImage: `${SITE_URL}/assets/rent-tax-calculator-2027.webp`,
     schemaType: 'WebApplication',
   },
   '/tds-on-fd-calculator': {
     path: '/tds-on-fd-calculator',
-    breadcrumbLabel: 'TDS on FD Calculator',
-    title: 'TDS on FD Interest Calculator (Section 194A) – Senior & General | calctax.in',
+    breadcrumbLabel: 'TDS on FD Interest 2027',
+    title: 'TDS on FD Interest 2027: Limit, Rate & How to Avoid It (FY 2026-27)',
     description:
-      'Demo SEO: Check bank and post office FD interest TDS under Section 194A for FY 2026-27 (₹50,000 general / ₹1,00,000 senior citizen threshold) and Form 15G/15H rules.',
+      'Know the TDS on FD interest limit for FY 2026-27, the 10% rate, senior citizen limit, and how to avoid TDS with Form 15G or 15H. Simple guide with examples.',
     keywords:
-      'tds on fd calculator, section 194a interest tds, senior citizen fd tds limit, form 15g 15h fd',
+      'tds on fd interest 2027, tds on fd interest limit fy 2026-27, section 393 fd tds, form 15g 15h fd, senior citizen fd tds limit',
     ogType: 'website',
     schemaType: 'WebApplication',
   },
   '/hra-exemption-calculator': {
     path: '/hra-exemption-calculator',
-    breadcrumbLabel: 'HRA Exemption Calculator',
-    title: 'HRA Exemption Calculator (Section 10(13A)) – Metro & Non-Metro | calctax.in',
+    breadcrumbLabel: 'HRA Exemption Calculator Online',
+    title: 'HRA Exemption Calculator Online (FY 2026-27) – Income Tax Old Regime | calctax.in',
     description:
-      'Demo SEO: Calculate exact House Rent Allowance (HRA) tax exemption under Section 10(13A) with the 3-part Income Tax rule for Metro (50%) and Non-Metro (40%) cities.',
+      'Easy income tax HRA exemption calculator online for the old tax regime. Enter Basic Salary, DA %, HRA %, and Rent Paid to compute your exact tax-free HRA.',
     keywords:
-      'hra exemption calculator, section 10(13a) calculator, house rent allowance tax reduction, metro non metro hra',
+      'hra exemption calculator, hra exemption calculator online, hra exemption calculator income tax, hra exemption calculator old tax regime, income tax hra exemption calculator',
     ogType: 'website',
     schemaType: 'WebApplication',
   },
@@ -163,6 +165,29 @@ export const PAGE_SEO_MAP: Record<string, PageSeoConfig> = {
     ogType: 'article',
     ogImage: `${SITE_URL}/assets/epf-withdrawal-feature.jpg`,
     schemaType: 'Article',
+  },
+  '/ev-book': {
+    path: '/ev-book',
+    breadcrumbLabel: 'EV Book',
+    title: 'How to Start an EV Charging Station Business in India — Official eBook | calctax.in',
+    description:
+      "58-page practical beginner's guide to starting an EV charging station in India: investment budgets, DISCOM 3-phase load, MoP 2024 rules, profit math, 8 bonuses & 7 Excel templates.",
+    keywords:
+      'ev charging station business india ebook, ev charging business plan india, ev charger cost india, mop 2024 ev guidelines',
+    ogType: 'website',
+    ogImage: `${SITE_URL}/ev-book/images/cover-3d.jpg`,
+    schemaType: 'WebPage',
+  },
+  '/ev-book/thank-you': {
+    path: '/ev-book/thank-you',
+    breadcrumbLabel: 'EV Book Download',
+    title: 'Thank You & Download — EV Charging Station Business in India | calctax.in',
+    description:
+      'Download your 58-page EV Charging Station Business in India eBook PDF and 7 editable Excel templates.',
+    keywords: 'ev charging business ebook download',
+    robots: 'noindex, nofollow',
+    ogType: 'website',
+    schemaType: 'WebPage',
   },
   '/about-us': {
     path: '/about-us',

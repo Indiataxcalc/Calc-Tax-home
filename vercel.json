@@ -6,23 +6,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/ev-book",
-      "destination": "/ev-book/index.html"
-    },
-    {
-      "source": "/ev-book/",
-      "destination": "/ev-book/index.html"
-    },
-    {
-      "source": "/ev-book/thank-you",
-      "destination": "/ev-book/thank-you.html"
-    },
-    {
-      "source": "/ev-book/thank-you/",
-      "destination": "/ev-book/thank-you.html"
-    },
-    {
-      "source": "/((?!assets/|ev-book(?:/|$)|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon\\.ico|favicon\\.svg|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|logo-[0-9]+\\.png|google[a-z0-9]+\\.html).*)",
+      "source": "/((?!assets/|ev-book/(?:images|files)/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon\\.ico|favicon\\.svg|favicon-[0-9x]+\\.png|apple-touch-icon\\.png|logo-[0-9]+\\.png|google[a-z0-9]+\\.html).*)",
       "destination": "/index.html"
     }
   ],

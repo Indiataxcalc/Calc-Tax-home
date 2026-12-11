@@ -45,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => go(e, '/tds-calculator', 'tds', 'salary')}
                   className="hover:text-white transition-colors"
                 >
-                  TDS Calculator
+                  TDS Calculator New Tax Regime India 2027
                 </a>
               </li>
               <li>
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => go(e, '/tds-on-rent-calculator', 'tds', 'rent')}
                   className="hover:text-white transition-colors"
                 >
-                  TDS on Rent Calculator
+                  Rent Tax Calculator India 2027
                 </a>
               </li>
               <li>
@@ -127,6 +127,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="hover:text-white transition-colors"
                 >
                   TDS vs TCS Guide
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/ev-book"
+                  onClick={(e) => go(e, '/ev-book')}
+                  className="hover:text-white transition-colors"
+                >
+                  EV Charging Business eBook
                 </a>
               </li>
             </ul>
