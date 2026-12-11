@@ -1,34 +1,41 @@
 import React, { useState } from 'react';
 import { ChevronDown, X, CheckCircle2, Download, FileSpreadsheet, MessageCircle, ArrowRight } from 'lucide-react';
 import { CalculatorTab, TdsSubTab } from './Header';
+import cover3dImg from '../assets/ev-cover-3d.jpg';
+import coverBundleImg from '../assets/ev-cover-bundle.jpg';
+import coverFlatImg from '../assets/ev-cover-flat.jpg';
+import inside1Img from '../assets/ev-inside-1-index.jpg';
+import inside2Img from '../assets/ev-inside-2-budget.jpg';
+import inside3Img from '../assets/ev-inside-3-site.jpg';
+import inside4Img from '../assets/ev-inside-4-profit.jpg';
 
 const RAZORPAY_URL = 'https://razorpay.me/@sumitroy6066?amount=Wgh2WqgWWdyx7%2BiKKkCs3Q%3D%3D';
 const WHATSAPP_URL = 'https://wa.me/919877457943?s=t';
 
 const INSIDE_PAGES = [
   {
-    src: '/assets/ev-inside-1-index.jpg',
+    src: inside1Img,
     title: '1. Index & Contents',
     subtitle: '12 Chapters + Bonuses',
     modalTitle: 'Page 3 — Full Table of Contents',
     alt: 'Book Index Page',
   },
   {
-    src: '/assets/ev-inside-2-budget.jpg',
+    src: inside2Img,
     title: '2. Budget Charts',
     subtitle: '₹3.8L / ₹14.5L / ₹31L',
     modalTitle: 'Page 14 — Capex & Investment Breakdown',
     alt: 'Investment Cost Breakdown Chart',
   },
   {
-    src: '/assets/ev-inside-3-site.jpg',
+    src: inside3Img,
     title: '3. Site Case Studies',
     subtitle: 'Location & Footfall',
     modalTitle: 'Page 24 — Site Layout & Amenities',
     alt: 'EV Station Site Illustration',
   },
   {
-    src: '/assets/ev-inside-4-profit.jpg',
+    src: inside4Img,
     title: '4. Profit & Payback',
     subtitle: '36-Month Cash Flow',
     modalTitle: 'Page 38 — Monthly Profit & Cash Flow',
@@ -249,7 +256,7 @@ export const EvBookPage: React.FC = () => {
 
           <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-[#F6F5F0]">
             <img
-              src="/assets/ev-cover-3d.jpg"
+              src={cover3dImg}
               alt="How to Start an EV Charging Station Business in India eBook"
               width={900}
               height={900}
@@ -435,7 +442,7 @@ export const EvBookPage: React.FC = () => {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-7 md:gap-9 items-center">
           <div className="rounded-2xl overflow-hidden border border-white/15 shadow-xl bg-[#F6F5F0]">
             <img
-              src="/assets/ev-cover-bundle.jpg"
+              src={coverBundleImg}
               alt="EV Charging Business eBook and Tablet Bundle"
               loading="lazy"
               width={900}
@@ -523,7 +530,7 @@ export const EvBookPage: React.FC = () => {
           <div className="bg-white border border-emerald-200 rounded-2xl p-5 sm:p-7 shadow-md grid grid-cols-1 md:grid-cols-[0.4fr_1fr] gap-6 items-center">
             <div className="max-w-[190px] mx-auto rounded-xl overflow-hidden border border-slate-200 shadow-md">
               <img
-                src="/assets/ev-cover-flat.jpg"
+                src={coverFlatImg}
                 alt="EV Charging Business in India Cover"
                 loading="lazy"
                 width={700}
@@ -686,7 +693,7 @@ export const EvBookThankYouPage: React.FC<EvBookThankYouProps> = ({ onNavigate }
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-[0.38fr_0.62fr] gap-5 items-center mb-5">
           <div className="max-w-[170px] mx-auto rounded-xl overflow-hidden border border-slate-300">
             <img
-              src="/assets/ev-cover-3d.jpg"
+              src={cover3dImg}
               alt="EV Charging Business eBook"
               className="w-full h-auto block"
             />
