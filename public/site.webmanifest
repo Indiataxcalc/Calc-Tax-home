@@ -1,0 +1,23 @@
+{
+  "name": "calctax.in – Indian Tax, TDS, HRA & EPF Calculators",
+  "short_name": "calctax.in",
+  "description": "Free Indian TDS Calculator, HRA Exemption Calculator, and EPF Interest Calculator for FY 2026-27.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F3FF",
+  "theme_color": "#7C3AED",
+  "icons": [
+    {
+      "src": "/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
